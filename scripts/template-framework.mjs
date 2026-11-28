@@ -545,7 +545,13 @@ export async function removeTemplate(actor, key) {
 
   const restored = await restoreEffectiveLevel(actor, state);
   delete all[key];
-  await actor.setFlag(MODULE_ID, "templates", all);
+  // THE RECORD HAS TO GO (0.48.1). setFlag merges an object into the one
+  // already stored, so writing the map without this template's key left the
+  // key where it was: the template still read as applied, could not be applied
+  // again, and could be "removed" a second time. The flag is cleared and what
+  // remains, if anything, is written back.
+  await actor.unsetFlag(MODULE_ID, "templates");
+  if (Object.keys(all).length) await actor.setFlag(MODULE_ID, "templates", all);
   const el = state.effectiveLevel;
   notify("info", `${DEFS[key]?.name ?? key} removed from ${actor.name}.${restored ? ` Effective Level back to ${shownEL(el.before, el.level)} (${el.before.dp} DP).` : ""}`);
   actor.sheet?.render?.(false);

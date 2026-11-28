@@ -48,4 +48,4 @@ Worked out from the actor at the moment of applying:
 
 - `node tests/effective-level.test.mjs`: 17 passed. One of them recomputes the EL of all 294 creatures in the 0.47.2 table from their stored DP with the new Chapter 9 function, and all agree.
 - `verify-codex-el-0.47.2`, `verify-rulings-0.46.1` (171) and `verify-joint-audit-0.46.0` (422) still pass.
-- Not yet live-tested in Foundry.
+- Live-tested in the Test world on 28 November 2026 (core 3.719.1): see `claude/fiends-and-fables-prime-live-testing-report-0.48.0.md` in the project. The EL recalculation passed; the test found that a removed template stays recorded as applied, which 0.48.1 repairs.

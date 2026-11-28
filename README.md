@@ -4,6 +4,10 @@ Foundry VTT module for TRG Prime: the Fiends & Fables 3.0 creature compendium (2
 
 ## Changelog
 
+### 0.48.1 — 28 November 2026
+
+A removed template stayed recorded as applied. Found in the 0.48.0 live test: after removing a template the creature's statistics, EL and DP were restored, but the template's record stayed in the actor's flags, so the Template Manager still showed it as applied and it could not be applied again. The record was written back with a call that merges, which cannot take a key out. The flag is now cleared and whatever remains is written back. The defect was already in 0.47.2 and earlier; an actor left in that state is put right by removing the template once more in 0.48.1.
+
 ### 0.48.0 — 28 November 2026
 
 Templates recalculate the Effective Level. Applying a template used to change a creature's statistics and leave its EL where it was. It now adds the template's Development Points to the creature's stored total and reapplies Chapter 9 at the creature's level; removing the template puts back exactly the EL and DP the creature had. The 13 template values were approved by Graham and are in `reports/Template-DP-Values.md`. Parts that depend on the creature (the type it replaces, its own ability modifiers, senses and attacks it already has, its size and fly Speed) are worked out from the actor. A creature with no stored DP keeps its EL and the notice gives the template's DP; player characters are left alone. The Template Manager shows what each template is worth on the open creature. The printed "+2 EL" (Vampire) and "+1" (Mournkin) are no longer used. `tests/effective-level.test.mjs` (17 tests) covers the calculation. Dragon advancement does not recalculate yet.
