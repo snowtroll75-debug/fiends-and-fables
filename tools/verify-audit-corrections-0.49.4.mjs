@@ -15,6 +15,7 @@ const check = (label, ok, detail = "") => { if (ok) pass++; else failures.push(`
 const creatures = assemble(await readRaw(path.join(ROOT, "packs", "creatures"))).top.filter((t) => t.kind === "actors").map((t) => t.doc);
 const table = JSON.parse(fs.readFileSync(path.join(ROOT, "tools", "data", "audit-corrections-0.49.4.json"), "utf8")).creatures;
 const by = (name) => creatures.find((c) => c.name === name);
+const LATER_0495 = {"Forest Troll": 2, "Nettlehide": 4, "Noxmortis": 2.0, "Nubifor": 2, "Somnichan": 2.0, "Storm Giant Shaman": 2};
 check("294 creatures", creatures.length === 294);
 check("20 corrected creatures", table.length === 20, String(table.length));
 
@@ -42,9 +43,11 @@ for (const row of table) {
   const actor = creatures.find((c) => c._id === row.id);
   check(`${row.name}: found by id`, actor?.name === row.name);
   if (!actor) continue;
-  check(`${row.name}: ${row.dp} DP stored and recorded`, Number(actor.system.gm.dp) === row.dp && actor.flags[MODULE].codex.dp === row.dp);
+  // 0.49.5 adds 2 to 4 DP to six of these for constant innate spells (tools/verify-placeholders-0.49.5.mjs).
+  const later = LATER_0495[row.name] ?? 0;
+  check(`${row.name}: ${row.dp + later} DP stored and recorded`, Number(actor.system.gm.dp) === row.dp + later && actor.flags[MODULE].codex.dp === row.dp + later);
   check(`${row.name}: Effective Level ${row.effectiveLevel} stored and recorded`, Number(actor.system.gm.challenge) === row.effectiveLevel && actor.flags[MODULE].codex.effectiveLevel === row.effectiveLevel);
-  check(`${row.name}: Chapter 9 gives that Effective Level`, chapterNine(row.dp, Number(actor.system.identity.level)).effectiveLevel === row.effectiveLevel);
+  check(`${row.name}: Chapter 9 gives that Effective Level`, chapterNine(row.dp + later, Number(actor.system.identity.level)).effectiveLevel === row.effectiveLevel);
   check(`${row.name}: the correction is recorded`, actor.flags[MODULE].codex.corrected === "0.49.4" && !!actor.flags[MODULE].codex.correction);
 }
 const changedEL = table.filter((r) => r.effectiveLevel !== r.effectiveLevelBefore).map((r) => `${r.name} ${r.effectiveLevelBefore}>${r.effectiveLevel}`).sort().join("; ");

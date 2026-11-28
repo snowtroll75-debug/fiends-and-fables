@@ -27,7 +27,9 @@ function chapter9(dp, level) { const n = BigInt(Math.round(dp * 1000)), d = 2500
 //   Ankheg, Queen: 0.49.2 gave it Inner Reserve's HP (222.8 to 224.6 DP; EL still 8). tools/verify-inner-reserve-0.49.2.mjs
 //   0.49.4 corrected the audit on 20 creatures (DP on all, Effective Level on nine). tools/verify-audit-corrections-0.49.4.mjs
 const CORRECTED_0494 = new Set(["Forest Troll", "Gondathel", "Magnuslamnia", "Nettlehide", "Nightmare", "Nightmare Lord", "Noxmortis", "Nubifor", "Pyraquenil", "Rumellor", "Salamaxis", "Shade Wraith", "Shambler", "Shark", "Somnichan", "Storm Crow", "Storm Giant Shaman", "Wraith", "Wysp", "Yulussil"]);
-const SUPERSEDED = new Set(["Human Ghost", "Ankheg, Queen", ...CORRECTED_0494]);
+//   0.49.5 prices constant innate spells as constant on 38 creatures (DP only). tools/verify-placeholders-0.49.5.mjs
+const CONSTANT_0495 = new Set(["Archangel", "Aroch", "Avoral", "Balor", "Blink Dog", "Blink Dog, Alpha", "Dracoral", "Draeglir Vyair", "Dryad", "Eclipse", "Feloral", "Forest Troll", "Jann", "Khavar", "Luporal", "Marilith", "Morndulir Soldier", "Mortivor", "Nettlehide", "Nimblespring", "Nocturnus", "Noxmortis", "Nubifor", "Phasmus", "Phoenix", "Pyroral", "Queldor", "Reaver", "Seraphim", "Somnichan", "Soul Shade", "Storm Giant", "Storm Giant Shaman", "Tenebrax", "Thel", "Vampire", "Violith", "Wrathmorta"]);
+const SUPERSEDED = new Set(["Human Ghost", "Ankheg, Queen", ...CORRECTED_0494, ...CONSTANT_0495]);
 const rows = await readRaw(path.join(ROOT, "packs", "creatures"));
 let actors = 0, firm = 0;
 for (const [k, a] of rows) { if (!k.startsWith("!actors!")) continue; actors++; const row = TABLE[a._id];

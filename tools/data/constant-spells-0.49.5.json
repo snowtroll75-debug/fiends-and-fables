@@ -1,0 +1,431 @@
+{
+ "note": "Corrected Development Points for creatures with an innate spell the book prints as constant, from TRG Prime Codex 0.3.6. No Effective Level changes. Approved by Graham, 28 November 2026.",
+ "creatures": [
+  {
+   "id": "1ecf0dc12c4524a5",
+   "name": "Archangel",
+   "level": 20,
+   "dpBefore": 623,
+   "dp": 625,
+   "effectiveLevel": 34,
+   "spells": [
+    "See Invisible"
+   ]
+  },
+  {
+   "id": "9aa036f0d20537b2",
+   "name": "Aroch",
+   "level": 7,
+   "dpBefore": 332.5,
+   "dp": 334.5,
+   "effectiveLevel": 8,
+   "spells": [
+    "See Invisible"
+   ]
+  },
+  {
+   "id": "e957f2178b17b566",
+   "name": "Avoral",
+   "level": 9,
+   "dpBefore": 415.8,
+   "dp": 419.8,
+   "effectiveLevel": 11,
+   "spells": [
+    "Speak with Animals",
+    "See Invisible"
+   ]
+  },
+  {
+   "id": "e22b75e5818aea4b",
+   "name": "Balor",
+   "level": 20,
+   "dpBefore": 613.5,
+   "dp": 615.5,
+   "effectiveLevel": 34,
+   "spells": [
+    "True Seeing"
+   ]
+  },
+  {
+   "id": "9a58da1d40781e3a",
+   "name": "Blink Dog",
+   "level": 2,
+   "dpBefore": 200.5,
+   "dp": 205.5,
+   "effectiveLevel": 1,
+   "spells": [
+    "Blink"
+   ]
+  },
+  {
+   "id": "f220e4f045337699",
+   "name": "Blink Dog, Alpha",
+   "level": 5,
+   "dpBefore": 219,
+   "dp": 222.5,
+   "effectiveLevel": 4,
+   "spells": [
+    "Blink"
+   ]
+  },
+  {
+   "id": "69add1e236e3011b",
+   "name": "Dracoral",
+   "level": 20,
+   "dpBefore": 700,
+   "dp": 704,
+   "effectiveLevel": 38,
+   "spells": [
+    "Speak with Animals",
+    "See Invisible"
+   ]
+  },
+  {
+   "id": "61aacd2779016631",
+   "name": "Draeglir Vyair",
+   "level": 14,
+   "dpBefore": 487.5,
+   "dp": 489.5,
+   "effectiveLevel": 21,
+   "spells": [
+    "See Invisible"
+   ]
+  },
+  {
+   "id": "908c9d4f65ac4e80",
+   "name": "Dryad",
+   "level": 4,
+   "dpBefore": 256,
+   "dp": 260,
+   "effectiveLevel": 4,
+   "spells": [
+    "Speak with Animals",
+    "Speak with Plants"
+   ]
+  },
+  {
+   "id": "5723f10712b69e8c",
+   "name": "Eclipse",
+   "level": 15,
+   "dpBefore": 438,
+   "dp": 440,
+   "effectiveLevel": 21,
+   "spells": [
+    "True Seeing"
+   ]
+  },
+  {
+   "id": "73cb7bf579b8db05",
+   "name": "Feloral",
+   "level": 2,
+   "dpBefore": 289.5,
+   "dp": 293.5,
+   "effectiveLevel": 2,
+   "spells": [
+    "See Invisible",
+    "Speak with Animals"
+   ]
+  },
+  {
+   "id": "50051e3b5272d6ae",
+   "name": "Forest Troll",
+   "level": 7,
+   "dpBefore": 285,
+   "dp": 287,
+   "effectiveLevel": 7,
+   "spells": [
+    "Pass Without Trace"
+   ]
+  },
+  {
+   "id": "92989115da09d8fb",
+   "name": "Jann",
+   "level": 6,
+   "dpBefore": 269,
+   "dp": 271,
+   "effectiveLevel": 6,
+   "spells": [
+    "Shape of the Humanoid"
+   ]
+  },
+  {
+   "id": "f80f7e1dcc23d322",
+   "name": "Khavar",
+   "level": 15,
+   "dpBefore": 513.5,
+   "dp": 515.5,
+   "effectiveLevel": 22,
+   "spells": [
+    "True Seeing"
+   ]
+  },
+  {
+   "id": "193feb0260c21b16",
+   "name": "Luporal",
+   "level": 6,
+   "dpBefore": 383,
+   "dp": 387,
+   "effectiveLevel": 7,
+   "spells": [
+    "See Invisible",
+    "Speak with Animals"
+   ]
+  },
+  {
+   "id": "3dee56aa17bc60af",
+   "name": "Marilith",
+   "level": 17,
+   "dpBefore": 497,
+   "dp": 499,
+   "effectiveLevel": 25,
+   "spells": [
+    "True Seeing"
+   ]
+  },
+  {
+   "id": "HVrZkU8HjPK0tOte",
+   "name": "Morndulir Soldier",
+   "level": 6,
+   "dpBefore": 172.9,
+   "dp": 174.9,
+   "effectiveLevel": 4,
+   "spells": [
+    "See Invisible"
+   ]
+  },
+  {
+   "id": "dbcfe4a80819bed9",
+   "name": "Mortivor",
+   "level": 14,
+   "dpBefore": 500,
+   "dp": 502,
+   "effectiveLevel": 21,
+   "spells": [
+    "See Invisible"
+   ]
+  },
+  {
+   "id": "806bc38281265490",
+   "name": "Nettlehide",
+   "level": 9,
+   "dpBefore": 363,
+   "dp": 367,
+   "effectiveLevel": 10,
+   "spells": [
+    "Speak with Plants",
+    "Speak with Animals"
+   ]
+  },
+  {
+   "id": "eb03f209ae40f31d",
+   "name": "Nimblespring",
+   "level": 5,
+   "dpBefore": 276,
+   "dp": 278,
+   "effectiveLevel": 5,
+   "spells": [
+    "Speak with Animals"
+   ]
+  },
+  {
+   "id": "010fef961709b9ef",
+   "name": "Nocturnus",
+   "level": 10,
+   "dpBefore": 463,
+   "dp": 465,
+   "effectiveLevel": 14,
+   "spells": [
+    "See Invisible"
+   ]
+  },
+  {
+   "id": "3c6dbd55cac1ab12",
+   "name": "Noxmortis",
+   "level": 18,
+   "dpBefore": 580.5,
+   "dp": 582.5,
+   "effectiveLevel": 30,
+   "spells": [
+    "True Seeing"
+   ]
+  },
+  {
+   "id": "e73e788d5f4c0f50",
+   "name": "Nubifor",
+   "level": 15,
+   "dpBefore": 535,
+   "dp": 537,
+   "effectiveLevel": 24,
+   "spells": [
+    "Obscuring Mist"
+   ]
+  },
+  {
+   "id": "2442042f22f907b8",
+   "name": "Phasmus",
+   "level": 14,
+   "dpBefore": 280,
+   "dp": 282,
+   "effectiveLevel": 15,
+   "spells": [
+    "Shapechange"
+   ]
+  },
+  {
+   "id": "4bb667edc30a5636",
+   "name": "Phoenix",
+   "level": 15,
+   "dpBefore": 525.5,
+   "dp": 529.5,
+   "effectiveLevel": 24,
+   "spells": [
+    "See Invisible",
+    "Detect Aura"
+   ]
+  },
+  {
+   "id": "643353cdb13bd54f",
+   "name": "Pyroral",
+   "level": 13,
+   "dpBefore": 521.5,
+   "dp": 523.5,
+   "effectiveLevel": 19,
+   "spells": [
+    "Speak with Animals"
+   ]
+  },
+  {
+   "id": "11568a19d4fe3ba7",
+   "name": "Queldor",
+   "level": 8,
+   "dpBefore": 391,
+   "dp": 393,
+   "effectiveLevel": 10,
+   "spells": [
+    "See Invisible"
+   ]
+  },
+  {
+   "id": "5e9a836430bab267",
+   "name": "Reaver",
+   "level": 20,
+   "dpBefore": 553,
+   "dp": 557,
+   "effectiveLevel": 32,
+   "spells": [
+    "True Seeing",
+    "See Invisible"
+   ]
+  },
+  {
+   "id": "ad7f13bd276358c9",
+   "name": "Seraphim",
+   "level": 16,
+   "dpBefore": 632,
+   "dp": 634,
+   "effectiveLevel": 28,
+   "spells": [
+    "See Invisible"
+   ]
+  },
+  {
+   "id": "257b8d5957a737bb",
+   "name": "Somnichan",
+   "level": 20,
+   "dpBefore": 642.5,
+   "dp": 644.5,
+   "effectiveLevel": 36,
+   "spells": [
+    "True Seeing"
+   ]
+  },
+  {
+   "id": "d794691447abbe59",
+   "name": "Soul Shade",
+   "level": 22,
+   "dpBefore": 646,
+   "dp": 648,
+   "effectiveLevel": 39,
+   "spells": [
+    "True Seeing"
+   ]
+  },
+  {
+   "id": "JCY94W5D8NGilydI",
+   "name": "Storm Giant",
+   "level": 18,
+   "dpBefore": 349,
+   "dp": 351,
+   "effectiveLevel": 21,
+   "spells": [
+    "Anchor"
+   ]
+  },
+  {
+   "id": "a7e0af03ff2ceae4",
+   "name": "Storm Giant Shaman",
+   "level": 18,
+   "dpBefore": 402,
+   "dp": 404,
+   "effectiveLevel": 23,
+   "spells": [
+    "Anchor"
+   ]
+  },
+  {
+   "id": "7cc513ea771d41de",
+   "name": "Tenebrax",
+   "level": 6,
+   "dpBefore": 336.1,
+   "dp": 338.1,
+   "effectiveLevel": 7,
+   "spells": [
+    "See Invisible"
+   ]
+  },
+  {
+   "id": "4a411d6c5ffb22fb",
+   "name": "Thel",
+   "level": 10,
+   "dpBefore": 419.5,
+   "dp": 421.5,
+   "effectiveLevel": 13,
+   "spells": [
+    "See Invisible"
+   ]
+  },
+  {
+   "id": "e1052fa6cfbef3c1",
+   "name": "Vampire",
+   "level": 10,
+   "dpBefore": 407.5,
+   "dp": 409.5,
+   "effectiveLevel": 13,
+   "spells": [
+    "Spider Climb"
+   ]
+  },
+  {
+   "id": "6153e722d280b707",
+   "name": "Violith",
+   "level": 3,
+   "dpBefore": 297,
+   "dp": 299,
+   "effectiveLevel": 3,
+   "spells": [
+    "See Invisible"
+   ]
+  },
+  {
+   "id": "52871ffd618eefac",
+   "name": "Wrathmorta",
+   "level": 12,
+   "dpBefore": 448.5,
+   "dp": 450.5,
+   "effectiveLevel": 16,
+   "spells": [
+    "See Invisible"
+   ]
+  }
+ ]
+}
