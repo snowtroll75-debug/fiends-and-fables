@@ -29,13 +29,15 @@ function chapter9(dp, level) { const n = BigInt(Math.round(dp * 1000)), d = 2500
 const CORRECTED_0494 = new Set(["Forest Troll", "Gondathel", "Magnuslamnia", "Nettlehide", "Nightmare", "Nightmare Lord", "Noxmortis", "Nubifor", "Pyraquenil", "Rumellor", "Salamaxis", "Shade Wraith", "Shambler", "Shark", "Somnichan", "Storm Crow", "Storm Giant Shaman", "Wraith", "Wysp", "Yulussil"]);
 //   0.49.5 prices constant innate spells as constant on 38 creatures (DP only). tools/verify-placeholders-0.49.5.mjs
 const CONSTANT_0495 = new Set(["Archangel", "Aroch", "Avoral", "Balor", "Blink Dog", "Blink Dog, Alpha", "Dracoral", "Draeglir Vyair", "Dryad", "Eclipse", "Feloral", "Forest Troll", "Jann", "Khavar", "Luporal", "Marilith", "Morndulir Soldier", "Mortivor", "Nettlehide", "Nimblespring", "Nocturnus", "Noxmortis", "Nubifor", "Phasmus", "Phoenix", "Pyroral", "Queldor", "Reaver", "Seraphim", "Somnichan", "Soul Shade", "Storm Giant", "Storm Giant Shaman", "Tenebrax", "Thel", "Vampire", "Violith", "Wrathmorta"]);
-const SUPERSEDED = new Set(["Human Ghost", "Ankheg, Queen", ...CORRECTED_0494, ...CONSTANT_0495]);
+// 0.49.6: rulings of 28 November 2026 (natural-attack size cap, sense ranges).
+const RULINGS_0496 = new Set(["Bat Swarm", "Blightborn", "Boar", "Bulette", "Dread Shadow", "Ghast", "Ghoul", "Giant Bat", "Human Ghost", "Kothorn", "Kraken", "Mortivor", "Mournkin", "Nocturnus", "Noxmortis", "Queldor", "Reaver", "Roc", "Shade Wing", "Shadow", "Skeleton Warrior", "Somnichan", "Soul Shade", "Werebat", "Wight"]);
+const SUPERSEDED = new Set(["Human Ghost", "Ankheg, Queen", ...CORRECTED_0494, ...CONSTANT_0495, ...RULINGS_0496]);
 const rows = await readRaw(path.join(ROOT, "packs", "creatures"));
 let actors = 0, firm = 0;
 for (const [k, a] of rows) { if (!k.startsWith("!actors!")) continue; actors++; const row = TABLE[a._id];
   ok(!!row, `${a.name}: not in the table`); if (!row) continue;
   ok(Number(a.system.identity.level) === row.level, `${a.name}: level ${a.system.identity.level} is not the audited ${row.level}`);
-  ok(CORRECTED_0494.has(a.name) || a.system.gm.challenge === row.el, `${a.name}: stored EL ${a.system.gm.challenge}, expected ${row.el}`);
+  ok(CORRECTED_0494.has(a.name) || a.name === "Roc" /* EL 16 to 15 in 0.49.6 */ || a.system.gm.challenge === row.el, `${a.name}: stored EL ${a.system.gm.challenge}, expected ${row.el}`);
   ok(SUPERSEDED.has(a.name) || a.system.gm.dp === (row.firm ? row.dp : 0), `${a.name}: stored DP ${a.system.gm.dp}`);
   ok((a.system.gm.challengeZero === true) === (row.el === 0) && (row.el === 0 || !("challengeZero" in a.system.gm)), `${a.name}: EL 0 marker ${a.system.gm.challengeZero} at EL ${row.el}`);
   ok(SUPERSEDED.has(a.name) || JSON.stringify(a.flags?.[SCOPE]?.codex) === JSON.stringify(codexFlag(row)), `${a.name}: audit record differs`);

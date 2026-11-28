@@ -54,8 +54,9 @@ const ghost = creatures.find((c) => c.name === "Human Ghost");
 check("C. Human Ghost carries Wail of the Departed once", ghost.items.filter((i) => i.name === "Wail of the Departed").length === 1);
 const wail = ghost.items.find((i) => i.name === "Wail of the Departed");
 check("C. it is the module's own ability", /^Compendium\.fiends-and-fables-prime\.abilities\.Item\./.test(wail?._stats?.compendiumSource ?? "") && wail?.flags?.["trg-prime"]?.creatureAbility?.area?.distance === 60);
-check("C. Human Ghost 312.5 DP", Number(ghost.system.gm.dp) === 312.5 && ghost.flags[MODULE].codex.dp === 312.5);
-const nine = chapterNine(312.5, Number(ghost.system.identity.level));
+// 313.5 since 0.49.6: Life Sense at double the normal range (+1, ruling of 28 November 2026).
+check("C. Human Ghost 313.5 DP", Number(ghost.system.gm.dp) === 313.5 && ghost.flags[MODULE].codex.dp === 313.5);
+const nine = chapterNine(313.5, Number(ghost.system.identity.level));
 check("C. Human Ghost Effective Level 5 by Chapter 9", nine.effectiveLevel === 5 && Number(ghost.system.gm.challenge) === 5 && ghost.flags[MODULE].codex.effectiveLevel === 5, JSON.stringify(nine));
 check("C. the Human Ghost race still grants it", races.some((r) => r.name === "Human Ghost" && /Wail of the Departed/.test(r.system?.racialAbilities ?? "")));
 

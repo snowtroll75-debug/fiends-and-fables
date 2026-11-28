@@ -1,0 +1,255 @@
+{
+ "note": "Corrected Development Points from Graham's rulings of 28 November 2026 on the open Codex rules questions, from TRG Prime Codex 0.3.7: a natural attack's size adjustment stops at four steps from its base size (3 creatures, 1 DP less an attack), and a sense printed at double the core rulebook's normal range costs 1 DP more (22 creatures). One Effective Level changes: Roc, 16 to 15.",
+ "creatures": [
+  {
+   "id": "7f706d642bd8f707",
+   "name": "Bat Swarm",
+   "level": 1,
+   "dpBefore": 170,
+   "dp": 171,
+   "effectiveLevelBefore": 0,
+   "effectiveLevel": 0,
+   "reason": "Echolocation at double the normal range (130 ft. against 65 ft.)"
+  },
+  {
+   "id": "af6493fddd435857",
+   "name": "Blightborn",
+   "level": 13,
+   "dpBefore": 334.5,
+   "dp": 335.5,
+   "effectiveLevelBefore": 15,
+   "effectiveLevel": 15,
+   "reason": "Blight Sense at double the normal range (40 ft. against 20 ft.)"
+  },
+  {
+   "id": "ce9055b891b6ff4a",
+   "name": "Boar",
+   "level": 2,
+   "dpBefore": 145,
+   "dp": 146,
+   "effectiveLevelBefore": 1,
+   "effectiveLevel": 1,
+   "reason": "Scent at double the normal range (70 ft. against 35 ft.)"
+  },
+  {
+   "id": "5bded37425b6c132",
+   "name": "Bulette",
+   "level": 8,
+   "dpBefore": 242,
+   "dp": 243,
+   "effectiveLevelBefore": 8,
+   "effectiveLevel": 8,
+   "reason": "Scent at double the normal range (70 ft. against 35 ft.)"
+  },
+  {
+   "id": "0fd48899835a5a12",
+   "name": "Dread Shadow",
+   "level": 8,
+   "dpBefore": 222,
+   "dp": 223,
+   "effectiveLevelBefore": 7,
+   "effectiveLevel": 7,
+   "reason": "Life Sense at double the normal range (45 ft. against 22 ft.)"
+  },
+  {
+   "id": "bfe5de33604845ca",
+   "name": "Ghast",
+   "level": 4,
+   "dpBefore": 212.8,
+   "dp": 213.8,
+   "effectiveLevelBefore": 3,
+   "effectiveLevel": 3,
+   "reason": "Life Sense at double the normal range (40 ft. against 20 ft.)"
+  },
+  {
+   "id": "95e378d4522ee5bf",
+   "name": "Ghoul",
+   "level": 2,
+   "dpBefore": 199.4,
+   "dp": 200.4,
+   "effectiveLevelBefore": 1,
+   "effectiveLevel": 1,
+   "reason": "Life Sense at double the normal range (40 ft. against 20 ft.)"
+  },
+  {
+   "id": "21646766fb03b2db",
+   "name": "Giant Bat",
+   "level": 2,
+   "dpBefore": 147,
+   "dp": 148,
+   "effectiveLevelBefore": 1,
+   "effectiveLevel": 1,
+   "reason": "Echolocation at double the normal range (120 ft. against 60 ft.)"
+  },
+  {
+   "id": "72311afce27699cc",
+   "name": "Human Ghost",
+   "level": 5,
+   "dpBefore": 312.5,
+   "dp": 313.5,
+   "effectiveLevelBefore": 5,
+   "effectiveLevel": 5,
+   "reason": "Life Sense at double the normal range (45 ft. against 22 ft.)"
+  },
+  {
+   "id": "a3f134219c4dd768",
+   "name": "Kothorn",
+   "level": 5,
+   "dpBefore": 156,
+   "dp": 157,
+   "effectiveLevelBefore": 4,
+   "effectiveLevel": 4,
+   "reason": "Scent at double the normal range (70 ft. against 35 ft.)"
+  },
+  {
+   "id": "4eca1fbf3b8f3b79",
+   "name": "Kraken",
+   "level": 20,
+   "dpBefore": 597,
+   "dp": 596,
+   "effectiveLevelBefore": 34,
+   "effectiveLevel": 34,
+   "reason": "Tentacle at colossal"
+  },
+  {
+   "id": "dbcfe4a80819bed9",
+   "name": "Mortivor",
+   "level": 14,
+   "dpBefore": 502,
+   "dp": 503,
+   "effectiveLevelBefore": 21,
+   "effectiveLevel": 21,
+   "reason": "Life Sense at double the normal range (50 ft. against 25 ft.)"
+  },
+  {
+   "id": "66561f088d7f9da0",
+   "name": "Mournkin",
+   "level": 6,
+   "dpBefore": 186.5,
+   "dp": 187.5,
+   "effectiveLevelBefore": 5,
+   "effectiveLevel": 5,
+   "reason": "Life Sense at double the normal range (45 ft. against 22 ft.)"
+  },
+  {
+   "id": "010fef961709b9ef",
+   "name": "Nocturnus",
+   "level": 10,
+   "dpBefore": 465,
+   "dp": 466,
+   "effectiveLevelBefore": 14,
+   "effectiveLevel": 14,
+   "reason": "Life Sense at double the normal range (50 ft. against 25 ft.)"
+  },
+  {
+   "id": "3c6dbd55cac1ab12",
+   "name": "Noxmortis",
+   "level": 18,
+   "dpBefore": 582.5,
+   "dp": 583.5,
+   "effectiveLevelBefore": 30,
+   "effectiveLevel": 30,
+   "reason": "Life Sense at double the normal range (65 ft. against 32 ft.)"
+  },
+  {
+   "id": "11568a19d4fe3ba7",
+   "name": "Queldor",
+   "level": 8,
+   "dpBefore": 393,
+   "dp": 394,
+   "effectiveLevelBefore": 10,
+   "effectiveLevel": 10,
+   "reason": "Life Sense at double the normal range (40 ft. against 20 ft.)"
+  },
+  {
+   "id": "5e9a836430bab267",
+   "name": "Reaver",
+   "level": 20,
+   "dpBefore": 557,
+   "dp": 558,
+   "effectiveLevelBefore": 32,
+   "effectiveLevel": 32,
+   "reason": "Life Sense at double the normal range (50 ft. against 25 ft.)"
+  },
+  {
+   "id": "840090a90e3a068e",
+   "name": "Roc",
+   "level": 15,
+   "dpBefore": 276.3,
+   "dp": 274.3,
+   "effectiveLevelBefore": 16,
+   "effectiveLevel": 15,
+   "reason": "Claw at colossal; Wings at colossal"
+  },
+  {
+   "id": "b3a34dfecfa159c3",
+   "name": "Shade Wing",
+   "level": 12,
+   "dpBefore": 438,
+   "dp": 439,
+   "effectiveLevelBefore": 16,
+   "effectiveLevel": 16,
+   "reason": "Life Sense at double the normal range (55 ft. against 27 ft.)"
+  },
+  {
+   "id": "a9a143c81b5346c4",
+   "name": "Shadow",
+   "level": 4,
+   "dpBefore": 205,
+   "dp": 206,
+   "effectiveLevelBefore": 3,
+   "effectiveLevel": 3,
+   "reason": "Life Sense at double the normal range (40 ft. against 20 ft.)"
+  },
+  {
+   "id": "6a0757595a7b08df",
+   "name": "Skeleton Warrior",
+   "level": 1,
+   "dpBefore": 182.9,
+   "dp": 183.9,
+   "effectiveLevelBefore": 0,
+   "effectiveLevel": 0,
+   "reason": "Life Sense at double the normal range (35 ft. against 17 ft.)"
+  },
+  {
+   "id": "257b8d5957a737bb",
+   "name": "Somnichan",
+   "level": 20,
+   "dpBefore": 644.5,
+   "dp": 643.5,
+   "effectiveLevelBefore": 36,
+   "effectiveLevel": 36,
+   "reason": "Claw at colossal"
+  },
+  {
+   "id": "d794691447abbe59",
+   "name": "Soul Shade",
+   "level": 22,
+   "dpBefore": 648,
+   "dp": 649,
+   "effectiveLevelBefore": 39,
+   "effectiveLevel": 39,
+   "reason": "Life Sense at double the normal range (60 ft. against 30 ft.)"
+  },
+  {
+   "id": "3b2817bb563e7a0a",
+   "name": "Werebat",
+   "level": 3,
+   "dpBefore": 179.5,
+   "dp": 180.5,
+   "effectiveLevelBefore": 2,
+   "effectiveLevel": 2,
+   "reason": "Echolocation at double the normal range (130 ft. against 65 ft.)"
+  },
+  {
+   "id": "48fd14bc2f6cbf31",
+   "name": "Wight",
+   "level": 6,
+   "dpBefore": 272.2,
+   "dp": 273.2,
+   "effectiveLevelBefore": 6,
+   "effectiveLevel": 6,
+   "reason": "Life Sense at double the normal range (45 ft. against 22 ft.)"
+  }
+ ]
+}
