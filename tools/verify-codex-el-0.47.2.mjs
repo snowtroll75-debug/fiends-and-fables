@@ -24,7 +24,8 @@ function chapter9(dp, level) { const n = BigInt(Math.round(dp * 1000)), d = 2500
 // has a new DP figure and audit record; the later version's own verifier checks
 // them. Its level, Effective Level and EL 0 marker are still checked here.
 //   Human Ghost: 0.49.1 added Wail of the Departed (303.5 to 312.5 DP; EL still 5). tools/verify-grants-0.49.1.mjs
-const SUPERSEDED = new Set(["Human Ghost"]);
+//   Ankheg, Queen: 0.49.2 gave it Inner Reserve's HP (222.8 to 224.6 DP; EL still 8). tools/verify-inner-reserve-0.49.2.mjs
+const SUPERSEDED = new Set(["Human Ghost", "Ankheg, Queen"]);
 const rows = await readRaw(path.join(ROOT, "packs", "creatures"));
 let actors = 0, firm = 0;
 for (const [k, a] of rows) { if (!k.startsWith("!actors!")) continue; actors++; const row = TABLE[a._id];
