@@ -35,7 +35,7 @@ Nine Effective Levels change (in bold); eleven creatures change DP only.
 | Somnichan | 20 | 679.5 | 642.5 | 38 | **36** | Innate only: class casting cost removed |
 | Storm Crow | 12 | 302.5 | 329.5 | 13 | **14** | Class repertoire priced |
 | Storm Giant Shaman | 18 | 356 | 402 | 21 | **23** | Class repertoire priced |
-| Yulussil | 20 | 480 | 584.5 | 30 | **34** | Innate only: class casting cost removed |
+| Yulussil | 20 | 480 | 584.5 | 30 | **34** | Class casting, 31 class spells and 4 innate spells priced |
 | Forest Troll | 7 | 274.5 | 285 | 7 | 7 | Class repertoire priced |
 | Gondathel | 12 | 423.4 | 382.4 | 15 | 15 | Innate only: class casting cost removed |
 | Magnuslamnia | 14 | 244 | 262 | 14 | 14 | Printed natural DR priced |
