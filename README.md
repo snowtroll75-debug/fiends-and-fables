@@ -4,6 +4,10 @@ Foundry VTT module for TRG Prime: the Fiends & Fables 3.0 creature compendium (2
 
 ## Changelog
 
+### 0.48.0 — 28 November 2026
+
+Templates recalculate the Effective Level. Applying a template used to change a creature's statistics and leave its EL where it was. It now adds the template's Development Points to the creature's stored total and reapplies Chapter 9 at the creature's level; removing the template puts back exactly the EL and DP the creature had. The 13 template values were approved by Graham and are in `reports/Template-DP-Values.md`. Parts that depend on the creature (the type it replaces, its own ability modifiers, senses and attacks it already has, its size and fly Speed) are worked out from the actor. A creature with no stored DP keeps its EL and the notice gives the template's DP; player characters are left alone. The Template Manager shows what each template is worth on the open creature. The printed "+2 EL" (Vampire) and "+1" (Mournkin) are no longer used. `tests/effective-level.test.mjs` (17 tests) covers the calculation. Dragon advancement does not recalculate yet.
+
 ### 0.47.2 — 28 November 2026
 
 Every creature at its Codex Effective Level. Graham approved a second set of component values (13 to 33: attack dice the base-damage table does not list, afflictions on attacks, single-effect immunities, and the individual abilities that held 18 creatures at their printed EL). All 18 now have a firm result; 13 stored ELs change and 5 were already there. All 294 creatures store their Codex-derived EL and audited DP: 188 above the printed EL, 8 below, 98 equal. No statistic, ability, item or ID changed. Details in `reports/Fiends-and-Fables-Prime-0.47.2-Report.md`; the values are in `reports/Codex-Approved-Values-13-to-33.md`. Install with Foundry shut down and the old module folder deleted.

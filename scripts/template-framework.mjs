@@ -7,6 +7,8 @@
  * actor changes and generated Items. The base PC/NPC remains intact.
  */
 
+import { snapshotOf, templateDP, templateOutcome } from "./effective-level.mjs";
+
 const MODULE_ID = "fiends-and-fables-prime";
 const TEMPLATE_PACK = `${MODULE_ID}.templates`;
 const CORE_PACK = (name) => `trg-prime.${name}`;
@@ -377,6 +379,48 @@ async function collapseDuplicateSenses(actor, def, state) {
   }
 }
 
+/**
+ * THE EFFECTIVE LEVEL FOLLOWS THE TEMPLATE (0.48.0).
+ *
+ * A template used to change a creature's statistics and leave its Effective
+ * Level where it was. It now adds its Development Points to the creature's
+ * stored total and Chapter 9 is applied again at the creature's level
+ * (effective-level.mjs). What the fields held before is kept on the template's
+ * state, so removal puts back exactly that and not a recalculation.
+ *
+ * A creature with no stored DP cannot be recalculated: its EL is left alone
+ * and the notice gives the template's DP. A player character has no EL.
+ */
+const sign = (n) => `${n > 0 ? "+" : ""}${n}`;
+
+async function applyEffectiveLevel(actor, key, snapshot) {
+  if (actor.type !== "npc") return { recalculated: false, reason: "not-a-creature" };
+  const outcome = templateOutcome(key, snapshot, actor.system?.gm ?? {});
+  if (!outcome) return { recalculated: false, reason: "no-value" };
+  const record = { recalculated: outcome.recalculated, templateDP: outcome.templateDP, before: outcome.before, level: snapshot.level };
+  if (!outcome.recalculated) return { ...record, reason: outcome.reason };
+  await actor.update({ "system.gm.dp": outcome.after.dp, "system.gm.challenge": outcome.after.challenge, "system.gm.challengeZero": outcome.after.challengeZero });
+  return { ...record, after: { dp: outcome.after.dp, challenge: outcome.after.challenge, challengeZero: outcome.after.challengeZero } };
+}
+
+async function restoreEffectiveLevel(actor, state) {
+  const el = state?.effectiveLevel;
+  if (!el?.recalculated || !el.before) return false;
+  await actor.update({ "system.gm.dp": el.before.dp, "system.gm.challenge": el.before.challenge, "system.gm.challengeZero": el.before.challengeZero === true });
+  return true;
+}
+
+function shownEL(fields, level) {
+  const typed = Math.max(0, Math.floor(Number(fields?.challenge) || 0));
+  return typed > 0 ? typed : (fields?.challengeZero === true ? 0 : level);
+}
+
+function effectiveLevelNotice(el) {
+  if (!el || el.reason === "not-a-creature" || el.reason === "no-value") return "";
+  if (!el.recalculated) return ` Effective Level not recalculated: this creature has no Development Point total recorded. The template is worth ${sign(el.templateDP)} DP on it; set the EL on the GM tab.`;
+  return ` ${sign(el.templateDP)} DP (${el.before.dp} to ${el.after.dp}); Effective Level ${shownEL(el.before, el.level)} to ${shownEL(el.after, el.level)}.`;
+}
+
 function validationError(actor, def) {
   if (!actor || !["character", "npc"].includes(actor.type)) return "Templates can only be applied to TRG Prime PC or NPC Actors.";
   if (def.humanoid && !isHumanoid(actor)) return `${def.name} may only be applied to a Humanoid creature.`;
@@ -399,6 +443,10 @@ export async function applyTemplate(actor, key, { force = false } = {}) {
     generatedItemIds: [], generatedEffectIds: [], replacedCreatureTypes: [], skillRanks: null, changedNaturalAttacks: null,
     baseCreatureType: actorCreatureType(actor), baseRace: actor.system?.identity?.race ?? "", baseClass: actor.system?.identity?.class ?? ""
   };
+
+  // What the template is worth depends on what the creature already has, so
+  // the creature is read before anything is changed.
+  const snapshot = snapshotOf(actor);
 
   try {
     // A CREATURE THAT IS ALREADY UNDEAD KEEPS ITS OWN TYPE (0.46.0, FF-15).
@@ -428,16 +476,18 @@ export async function applyTemplate(actor, key, { force = false } = {}) {
     if (def.dynamic?.includes("skeletonSkills")) await applySkeletonSkills(actor, state);
     if (def.dynamic?.includes("ghostNaturalAttacks")) await applyGhostAttacks(actor, key, state);
     await collapseDuplicateSenses(actor, def, state);
+    state.effectiveLevel = await applyEffectiveLevel(actor, key, snapshot);
 
     current[key] = state;
     await actor.setFlag(MODULE_ID, "templates", current);
-    notify("info", `${def.name} applied to ${actor.name}.`);
+    notify(state.effectiveLevel?.reason === "no-dp" ? "warn" : "info", `${def.name} applied to ${actor.name}.${effectiveLevelNotice(state.effectiveLevel)}`);
     actor.sheet?.render?.(false);
     return state;
   } catch (error) {
     console.error("Fiends & Fables Prime | Template application failed", error);
     // Roll back whatever was generated so the actor is not left half-templated with no removal path.
     try {
+      await restoreEffectiveLevel(actor, state);
       const itemIds = actor.items.filter((i) => i.flags?.[MODULE_ID]?.templateKey === key).map((i) => i.id);
       if (itemIds.length) await actor.deleteEmbeddedDocuments("Item", itemIds);
       const effectIds = actor.effects.filter((e) => e.flags?.[MODULE_ID]?.templateKey === key).map((e) => e.id);
@@ -493,9 +543,11 @@ export async function removeTemplate(actor, key) {
     await actor.createEmbeddedDocuments("Item", sources);
   }
 
+  const restored = await restoreEffectiveLevel(actor, state);
   delete all[key];
   await actor.setFlag(MODULE_ID, "templates", all);
-  notify("info", `${DEFS[key]?.name ?? key} removed from ${actor.name}.`);
+  const el = state.effectiveLevel;
+  notify("info", `${DEFS[key]?.name ?? key} removed from ${actor.name}.${restored ? ` Effective Level back to ${shownEL(el.before, el.level)} (${el.before.dp} DP).` : ""}`);
   actor.sheet?.render?.(false);
 }
 
@@ -510,13 +562,15 @@ function esc(s) {
 export async function openTemplateManager(actor) {
   if (!actor) return;
   const applied = appliedTemplates(actor);
+  const snapshot = snapshotOf(actor);
   const rows = Object.entries(DEFS).map(([key, def]) => {
     const on = Boolean(applied[key]);
     const valid = !validationError(actor, def);
     const disabled = on || (!valid && !game.user.isGM);
+    const worth = actor.type === "npc" ? templateDP(key, snapshot)?.total : null;
     return `<label class="ffp-template-row" style="display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:start;padding:5px 0;border-bottom:1px solid var(--color-border-light-primary)">
       <input type="radio" name="ffpTemplate" value="${esc(key)}" ${disabled ? "disabled" : ""}>
-      <span><strong>${esc(def.name)}</strong>${on ? " <em>(applied)</em>" : ""}<br><small>${esc(def.requirement)}${valid ? "" : " — requirements not currently met"}</small></span>
+      <span><strong>${esc(def.name)}</strong>${on ? " <em>(applied)</em>" : ""}<br><small>${esc(def.requirement)}${valid ? "" : " — requirements not currently met"}${worth == null ? "" : ` · ${sign(worth)} DP on this creature`}</small></span>
     </label>`;
   }).join("");
   const appliedText = Object.values(applied).map((x) => x.name).join(", ") || "None";
@@ -599,7 +653,11 @@ function addActorDirectoryTemplateContext(_html, options) {
 
 Hooks.once("init", () => {
   game.fiendsAndFablesPrime ??= {};
-  game.fiendsAndFablesPrime.templates = { definitions: DEFS, apply: applyTemplate, remove: removeTemplate, listApplied: appliedTemplates, open: openTemplateManager };
+  game.fiendsAndFablesPrime.templates = {
+    definitions: DEFS, apply: applyTemplate, remove: removeTemplate, listApplied: appliedTemplates, open: openTemplateManager,
+    // What a template is worth on an actor, and the EL it would give, without applying it.
+    effectiveLevel: (actor, key) => templateOutcome(key, snapshotOf(actor), actor?.system?.gm ?? {})
+  };
 });
 
 Hooks.on("renderTRGActorSheet", injectSheetButton);
