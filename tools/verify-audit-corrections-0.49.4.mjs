@@ -15,6 +15,7 @@ const check = (label, ok, detail = "") => { if (ok) pass++; else failures.push(`
 const creatures = assemble(await readRaw(path.join(ROOT, "packs", "creatures"))).top.filter((t) => t.kind === "actors").map((t) => t.doc);
 const table = JSON.parse(fs.readFileSync(path.join(ROOT, "tools", "data", "audit-corrections-0.49.4.json"), "utf8")).creatures;
 const by = (name) => creatures.find((c) => c.name === name);
+const LATER_0497 = {"Banshee": -4, "Banshee Dirge Singer": -4, "Bugbear": 1.0, "Bugbear Soldier": 1, "Cave Bear": 1.0, "Dread Shadow": -5, "Ghast": -5.0, "Ghoul": -5.0, "Grizzly Bear": 1.0, "Human Ghost": -5.0, "Magnuslamnia": 1, "Mortivor": -5, "Mournkin": -5.0, "Nocturnus": -5, "Noxmortis": -5.0, "Polar Bear": 1.0, "Queldor": -5, "Reaver": -5, "River Troll": 1.0, "Shade Stalker": -5, "Shade Walker": -5, "Shade Wing": -5, "Shade Wraith": -5, "Shadow": -5, "Skeleton Champion": -5.0, "Skeleton Warrior": -5.0, "Soul Shade": -5, "Spectre": -5, "Tenebrax": -5.0, "Violith": -5, "Wight": -5.0, "Wraith": -3.0, "Wrathmorta": -4.0, "Zombie, Human": -3}; // further rulings of 28 November 2026
 const LATER_0496 = {"Bat Swarm": 1, "Blightborn": 1.0, "Boar": 1, "Bulette": 1, "Dread Shadow": 1, "Ghast": 1.0, "Ghoul": 1.0, "Giant Bat": 1, "Human Ghost": 1.0, "Kothorn": 1, "Kraken": -1, "Mortivor": 1, "Mournkin": 1.0, "Nocturnus": 1, "Noxmortis": 1.0, "Queldor": 1, "Reaver": 1, "Roc": -2.0, "Shade Wing": 1, "Shadow": 1, "Skeleton Warrior": 1.0, "Somnichan": -1.0, "Soul Shade": 1, "Werebat": 1.0, "Wight": 1.0}; // rulings of 28 November 2026
 const LATER_0495 = {"Forest Troll": 2, "Nettlehide": 4, "Noxmortis": 2.0, "Nubifor": 2, "Somnichan": 2.0, "Storm Giant Shaman": 2};
 check("294 creatures", creatures.length === 294);
@@ -45,7 +46,7 @@ for (const row of table) {
   check(`${row.name}: found by id`, actor?.name === row.name);
   if (!actor) continue;
   // 0.49.5 adds 2 to 4 DP to six of these for constant innate spells (tools/verify-placeholders-0.49.5.mjs).
-  const later = (LATER_0495[row.name] ?? 0) + (LATER_0496[row.name] ?? 0);
+  const later = (LATER_0495[row.name] ?? 0) + (LATER_0496[row.name] ?? 0) + (LATER_0497[row.name] ?? 0);
   check(`${row.name}: ${row.dp + later} DP stored and recorded`, Number(actor.system.gm.dp) === row.dp + later && actor.flags[MODULE].codex.dp === row.dp + later);
   check(`${row.name}: Effective Level ${row.effectiveLevel} stored and recorded`, Number(actor.system.gm.challenge) === row.effectiveLevel && actor.flags[MODULE].codex.effectiveLevel === row.effectiveLevel);
   check(`${row.name}: Chapter 9 gives that Effective Level`, chapterNine(row.dp + later, Number(actor.system.identity.level)).effectiveLevel === row.effectiveLevel);

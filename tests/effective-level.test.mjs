@@ -32,16 +32,16 @@ t("ability table, continued by approved value 1", () => {
   assert.deepEqual([-6, -5, -4, 0, 1, 4, 5, 6, 8].map(abilityDP), [-13, -11, -9, 0, 4, 22, 30, 39, 60]);
 });
 t("the 13 reference totals are the approved ones", () => {
-  const approved = { vampire: 243.5, ghost: 150.5, lich: 142, wereraven: 78.5, werebear: 77.5, skeleton: 74.5, werebat: 69, werecat: 67.5, werewolf: 52.5, wererat: 51.5, wereboar: 49, zombie: 41, mournkin: 27 };
+  const approved = { vampire: 243.5, ghost: 145.5, lich: 142, wereraven: 78.5, werebear: 77.5, skeleton: 69.5, werebat: 69, werecat: 67.5, werewolf: 52.5, wererat: 51.5, wereboar: 49, zombie: 36, mournkin: 22 }; // Life Sense is 3 DP, not 8 (ruling, 28 November 2026; 0.49.7)
   assert.deepEqual(Object.fromEntries(Object.keys(approved).map((k) => [k, TEMPLATE_DP[k].reference])), approved);
   assert.equal(Object.keys(TEMPLATE_DP).length, 13);
   for (const [key, total] of Object.entries(approved)) assert.equal(templateDP(key, human()).total, total, key);
 });
 t("an Undead creature pays nothing for becoming Undead; another type pays the difference", () => {
-  assert.equal(templateDP("skeleton", human({ type: "undead" })).total, 74.5 - 36);
-  assert.equal(templateDP("skeleton", human({ type: "beast" })).total, 74.5 - 7);
-  assert.equal(templateDP("ghost", human({ type: "eternal" })).total, 150.5 - 31);
-  assert.equal(templateDP("skeleton", human({ type: "something-new" })).total, 74.5);
+  assert.equal(templateDP("skeleton", human({ type: "undead" })).total, 69.5 - 36);
+  assert.equal(templateDP("skeleton", human({ type: "beast" })).total, 69.5 - 7);
+  assert.equal(templateDP("ghost", human({ type: "eternal" })).total, 145.5 - 31);
+  assert.equal(templateDP("skeleton", human({ type: "something-new" })).total, 69.5);
 });
 t("an ability modifier is the step from the creature's own", () => {
   const strong = human(); strong.abilities.strength = { racial: 2, total: 5 };
@@ -72,7 +72,7 @@ t("outcome: stored DP plus the template, Chapter 9 at the creature's level", () 
 });
 t("outcome: a level-1 creature can land on EL 0 and carries the marker", () => {
   const o = templateOutcome("mournkin", human({ level: 1 }), { dp: 107, challenge: 0, challengeZero: true });
-  assert.equal(o.after.dp, 134); assert.equal(o.after.challenge, 0); assert.equal(o.after.challengeZero, true);
+  assert.equal(o.after.dp, 129); assert.equal(o.after.challenge, 0); assert.equal(o.after.challengeZero, true);
 });
 t("outcome: no stored DP is not recalculated, and says what the template is worth", () => {
   const o = templateOutcome("lich", human({ level: 15 }), { dp: 0, challenge: 15 });

@@ -15,6 +15,7 @@ const check = (label, ok, detail = "") => { if (ok) pass++; else failures.push(`
 const { top } = assemble(await readRaw(path.join(ROOT, "packs", "creatures")));
 const actors = top.filter((t) => t.kind === "actors").map((t) => t.doc);
 const elOf = (a) => { const gm = a.system.gm; return Number(gm.challenge) > 0 ? Number(gm.challenge) : gm.challengeZero === true ? 0 : Number(a.system.identity.level); };
+const LATER_0497 = {"Banshee": -4, "Banshee Dirge Singer": -4, "Bugbear": 1.0, "Bugbear Soldier": 1, "Cave Bear": 1.0, "Dread Shadow": -5, "Ghast": -5.0, "Ghoul": -5.0, "Grizzly Bear": 1.0, "Human Ghost": -5.0, "Magnuslamnia": 1, "Mortivor": -5, "Mournkin": -5.0, "Nocturnus": -5, "Noxmortis": -5.0, "Polar Bear": 1.0, "Queldor": -5, "Reaver": -5, "River Troll": 1.0, "Shade Stalker": -5, "Shade Walker": -5, "Shade Wing": -5, "Shade Wraith": -5, "Shadow": -5, "Skeleton Champion": -5.0, "Skeleton Warrior": -5.0, "Soul Shade": -5, "Spectre": -5, "Tenebrax": -5.0, "Violith": -5, "Wight": -5.0, "Wraith": -3.0, "Wrathmorta": -4.0, "Zombie, Human": -3}; // further rulings of 28 November 2026 (0.49.7)
 const table = JSON.parse(fs.readFileSync(path.join(ROOT, "tools", "data", "rulings-0.49.6.json"), "utf8")).creatures;
 
 check("294 creatures", actors.length === 294, String(actors.length));
@@ -25,7 +26,8 @@ check("only Roc changes Effective Level", table.filter((r) => r.effectiveLevel !
 for (const row of table) {
   const actor = actors.find((a) => a._id === row.id);
   check(`${row.name}: found by its id`, actor?.name === row.name);
-  check(`${row.name}: ${row.dp} DP stored and recorded`, Number(actor?.system.gm.dp) === row.dp && actor?.flags[MODULE].codex.dp === row.dp);
+  const now = Math.round((row.dp + (LATER_0497[row.name] ?? 0)) * 10) / 10;
+  check(`${row.name}: ${now} DP stored and recorded`, Number(actor?.system.gm.dp) === now && actor?.flags[MODULE].codex.dp === now);
   check(`${row.name}: Effective Level ${row.effectiveLevel} stored and recorded`, actor && elOf(actor) === row.effectiveLevel && actor.flags[MODULE].codex.effectiveLevel === row.effectiveLevel);
   check(`${row.name}: the ruling is recorded`, /rulings of 28 November 2026/.test(actor?.flags[MODULE].codex.rulings0496 ?? ""));
 }

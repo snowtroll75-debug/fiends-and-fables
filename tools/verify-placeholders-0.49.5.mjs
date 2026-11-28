@@ -40,12 +40,13 @@ check("Behir Monstrous Grab: +4 racial bonus to Grapple", /\+4 racial bonus/.tes
 check("Behir Swallow: 1 AP", /1 AP/.test(text("Swallow")));
 check("Azur: printed DR 6 recorded", by("Azur").flags[MODULE].published.dr === 6);
 
+const LATER_0497 = {"Banshee": -4, "Banshee Dirge Singer": -4, "Bugbear": 1.0, "Bugbear Soldier": 1, "Cave Bear": 1.0, "Dread Shadow": -5, "Ghast": -5.0, "Ghoul": -5.0, "Grizzly Bear": 1.0, "Human Ghost": -5.0, "Magnuslamnia": 1, "Mortivor": -5, "Mournkin": -5.0, "Nocturnus": -5, "Noxmortis": -5.0, "Polar Bear": 1.0, "Queldor": -5, "Reaver": -5, "River Troll": 1.0, "Shade Stalker": -5, "Shade Walker": -5, "Shade Wing": -5, "Shade Wraith": -5, "Shadow": -5, "Skeleton Champion": -5.0, "Skeleton Warrior": -5.0, "Soul Shade": -5, "Spectre": -5, "Tenebrax": -5.0, "Violith": -5, "Wight": -5.0, "Wraith": -3.0, "Wrathmorta": -4.0, "Zombie, Human": -3}; // further rulings of 28 November 2026
 const LATER_0496 = {"Bat Swarm": 1, "Blightborn": 1.0, "Boar": 1, "Bulette": 1, "Dread Shadow": 1, "Ghast": 1.0, "Ghoul": 1.0, "Giant Bat": 1, "Human Ghost": 1.0, "Kothorn": 1, "Kraken": -1, "Mortivor": 1, "Mournkin": 1.0, "Nocturnus": 1, "Noxmortis": 1.0, "Queldor": 1, "Reaver": 1, "Roc": -2.0, "Shade Wing": 1, "Shadow": 1, "Skeleton Warrior": 1.0, "Somnichan": -1.0, "Soul Shade": 1, "Werebat": 1.0, "Wight": 1.0}; // rulings of 28 November 2026
 const table = JSON.parse(fs.readFileSync(path.join(ROOT, "tools", "data", "constant-spells-0.49.5.json"), "utf8")).creatures;
 check("38 creatures with a constant innate spell", table.length === 38, String(table.length));
 for (const row of table) {
   const actor = creatures.find((c) => c._id === row.id);
-  const now = Math.round((row.dp + (LATER_0496[row.name] ?? 0)) * 10) / 10;
+  const now = Math.round((row.dp + (LATER_0496[row.name] ?? 0) + (LATER_0497[row.name] ?? 0)) * 10) / 10;
   check(`${row.name}: ${now} DP stored and recorded`, Number(actor?.system.gm.dp) === now && actor?.flags[MODULE].codex.dp === now);
   check(`${row.name}: every listed spell is recorded as constant`, row.spells.every((s) => actor?.items.some((i) => i.type === "spell" && i.name === s && /constant/i.test(i.flags?.[MODULE]?.sourceUsage ?? ""))));
   check(`${row.name}: the rise is small (2 to 5 DP)`, row.dp - row.dpBefore >= 2 && row.dp - row.dpBefore <= 5, String(row.dp - row.dpBefore));

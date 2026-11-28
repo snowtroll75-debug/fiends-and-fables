@@ -1,5 +1,7 @@
 # Template DP values
 
+> **Changed in 0.49.7 (28 November 2026).** By Graham's ruling, Life Sense is a Tertiary sense and costs 3 DP, not 8. The four templates that grant it are each 5 DP less than shown below: **Ghost +145.5, Skeleton +69.5, Zombie +36, Mournkin +22.** The module uses the new figures. The tables and worked examples in the rest of this report were written before the ruling and still show the old ones.
+
 28 November 2026. **Approved by Graham on 28 November 2026 and built into module 0.48.0.** These are the values the template framework adds to a creature's stored DP before reapplying Chapter 9. The text below is the proposal as approved.
 
 ## How I priced them
