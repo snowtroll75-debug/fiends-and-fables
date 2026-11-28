@@ -1,0 +1,205 @@
+{
+ "note": "Corrected Development Points and Effective Level, from TRG Prime Codex 0.3.5 run on the Fiends & Fables Prime 0.49.4 creature data. Approved by Graham, 28 November 2026.",
+ "creatures": [
+  {
+   "id": "50051e3b5272d6ae",
+   "name": "Forest Troll",
+   "level": 7,
+   "dpBefore": 274.5,
+   "effectiveLevelBefore": 7,
+   "dp": 285,
+   "effectiveLevel": 7,
+   "reason": "Its class repertoire is now priced (Part II, Chapter 6)."
+  },
+  {
+   "id": "09ab01d41b9628d6",
+   "name": "Gondathel",
+   "level": 12,
+   "dpBefore": 423.4,
+   "effectiveLevelBefore": 15,
+   "dp": 382.4,
+   "effectiveLevel": 15,
+   "reason": "A creature with only innate spells is not a class caster: the class casting cost is removed."
+  },
+  {
+   "id": "a5524103192b90db",
+   "name": "Magnuslamnia",
+   "level": 14,
+   "dpBefore": 244,
+   "effectiveLevelBefore": 14,
+   "dp": 262,
+   "effectiveLevel": 14,
+   "reason": "Its printed natural DR is now priced (Part II, Chapter 8 §3)."
+  },
+  {
+   "id": "806bc38281265490",
+   "name": "Nettlehide",
+   "level": 9,
+   "dpBefore": 367,
+   "effectiveLevelBefore": 10,
+   "dp": 363,
+   "effectiveLevel": 10,
+   "reason": "A creature with only innate spells is not a class caster: the class casting cost is removed."
+  },
+  {
+   "id": "c0d753a2d38928af",
+   "name": "Nightmare",
+   "level": 7,
+   "dpBefore": 400,
+   "effectiveLevelBefore": 9,
+   "dp": 363,
+   "effectiveLevel": 8,
+   "reason": "A creature with only innate spells is not a class caster: the class casting cost is removed."
+  },
+  {
+   "id": "ea5aadf6a320d078",
+   "name": "Nightmare Lord",
+   "level": 12,
+   "dpBefore": 443,
+   "effectiveLevelBefore": 16,
+   "dp": 406,
+   "effectiveLevel": 15,
+   "reason": "A creature with only innate spells is not a class caster: the class casting cost is removed."
+  },
+  {
+   "id": "3c6dbd55cac1ab12",
+   "name": "Noxmortis",
+   "level": 18,
+   "dpBefore": 531.5,
+   "effectiveLevelBefore": 28,
+   "dp": 580.5,
+   "effectiveLevel": 30,
+   "reason": "Its class repertoire is now priced (Part II, Chapter 6)."
+  },
+  {
+   "id": "e73e788d5f4c0f50",
+   "name": "Nubifor",
+   "level": 15,
+   "dpBefore": 572,
+   "effectiveLevelBefore": 24,
+   "dp": 535,
+   "effectiveLevel": 24,
+   "reason": "A creature with only innate spells is not a class caster: the class casting cost is removed."
+  },
+  {
+   "id": "b8d94fdf2429a4ff",
+   "name": "Pyraquenil",
+   "level": 4,
+   "dpBefore": 361,
+   "effectiveLevelBefore": 4,
+   "dp": 320,
+   "effectiveLevel": 4,
+   "reason": "A creature with only innate spells is not a class caster: the class casting cost is removed."
+  },
+  {
+   "id": "a0b369e3cfbfad79",
+   "name": "Rumellor",
+   "level": 16,
+   "dpBefore": 472.5,
+   "effectiveLevelBefore": 22,
+   "dp": 435.5,
+   "effectiveLevel": 22,
+   "reason": "A creature with only innate spells is not a class caster: the class casting cost is removed."
+  },
+  {
+   "id": "b9b0119bafe30ea9",
+   "name": "Salamaxis",
+   "level": 10,
+   "dpBefore": 259,
+   "effectiveLevelBefore": 10,
+   "dp": 280.5,
+   "effectiveLevel": 11,
+   "reason": "Its class repertoire is now priced (Part II, Chapter 6)."
+  },
+  {
+   "id": "2554f3cf470e92c9",
+   "name": "Shade Wraith",
+   "level": 20,
+   "dpBefore": 459,
+   "effectiveLevelBefore": 28,
+   "dp": 497,
+   "effectiveLevel": 30,
+   "reason": "Its class repertoire is now priced (Part II, Chapter 6)."
+  },
+  {
+   "id": "b00209728e86f8ce",
+   "name": "Shambler",
+   "level": 6,
+   "dpBefore": 226,
+   "effectiveLevelBefore": 6,
+   "dp": 244,
+   "effectiveLevel": 6,
+   "reason": "Its printed natural DR is now priced (Part II, Chapter 8 §3)."
+  },
+  {
+   "id": "435f1e32be0b9585",
+   "name": "Shark",
+   "level": 4,
+   "dpBefore": 158,
+   "effectiveLevelBefore": 3,
+   "dp": 161,
+   "effectiveLevel": 3,
+   "reason": "Its printed natural DR is now priced (Part II, Chapter 8 §3)."
+  },
+  {
+   "id": "257b8d5957a737bb",
+   "name": "Somnichan",
+   "level": 20,
+   "dpBefore": 679.5,
+   "effectiveLevelBefore": 38,
+   "dp": 642.5,
+   "effectiveLevel": 36,
+   "reason": "A creature with only innate spells is not a class caster: the class casting cost is removed."
+  },
+  {
+   "id": "421750129730775a",
+   "name": "Storm Crow",
+   "level": 12,
+   "dpBefore": 302.5,
+   "effectiveLevelBefore": 13,
+   "dp": 329.5,
+   "effectiveLevel": 14,
+   "reason": "Its class repertoire is now priced (Part II, Chapter 6)."
+  },
+  {
+   "id": "a7e0af03ff2ceae4",
+   "name": "Storm Giant Shaman",
+   "level": 18,
+   "dpBefore": 356,
+   "effectiveLevelBefore": 21,
+   "dp": 402,
+   "effectiveLevel": 23,
+   "reason": "Its class repertoire is now priced (Part II, Chapter 6)."
+  },
+  {
+   "id": "520eae49ed7d6bd7",
+   "name": "Wraith",
+   "level": 10,
+   "dpBefore": 366.5,
+   "effectiveLevelBefore": 12,
+   "dp": 349.5,
+   "effectiveLevel": 12,
+   "reason": "A creature with only innate spells is not a class caster: the class casting cost is removed."
+  },
+  {
+   "id": "151522f0085e545c",
+   "name": "Wysp",
+   "level": 7,
+   "dpBefore": 299,
+   "effectiveLevelBefore": 7,
+   "dp": 262,
+   "effectiveLevel": 7,
+   "reason": "A creature with only innate spells is not a class caster: the class casting cost is removed."
+  },
+  {
+   "id": "0a141a889ca02709",
+   "name": "Yulussil",
+   "level": 20,
+   "dpBefore": 480,
+   "effectiveLevelBefore": 30,
+   "dp": 584.5,
+   "effectiveLevel": 34,
+   "reason": "Its class casting, 31 class spells and 4 innate spells, as printed in Fiends & Fables 3.0, are now priced."
+  }
+ ]
+}
