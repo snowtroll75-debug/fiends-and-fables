@@ -16,6 +16,7 @@
  */
 
 import { TEMPLATE_DP, TYPE_DP, SIZE_DP, FLY_ACCESS } from "./template-dp-data.mjs";
+import { DRAGON_BASE_LEVEL, DRAGON_DRIVEN, PUBLISHED_DRAGONS, SPECIES_FIXED } from "./dragon-dp-data.mjs";
 
 export const BENCHMARK = 250;
 
@@ -151,4 +152,42 @@ export function storedEffectiveLevel(gm, level) {
   if (typed > 0) return typed;
   if (gm?.challengeZero === true) return 0;
   return Math.max(0, Math.floor(Number(level) || 0));
+}
+
+/**
+ * TRUE DRAGONS (0.49.0). What advancing a dragon does to its stored EL and DP.
+ *
+ * A dragon's DP is two parts. The Dragon Level Table sets one (size, Speeds,
+ * ability modifiers, natural DR, natural attacks, progression abilities,
+ * repertoire); advancement never touches the other (type, class, breath, High
+ * Magic, whatever is particular to the actor). Advancing keeps the second and
+ * replaces the first with the table's figure for the new step.
+ *
+ * Where the untouched part comes from, in order:
+ *   1. the figure the framework recorded the last time it advanced this dragon;
+ *   2. a published dragon that has not been advanced: its stored DP less the
+ *      audited table-driven part of that published dragon;
+ *   3. a dragon an older version advanced (its stored DP is stale): the
+ *      species' own figure;
+ *   4. otherwise nothing can be said, and the EL is left alone.
+ *
+ * @param {{species:string, from:object|null, to:number}} move  `from` is the dragon flag before the advance
+ * @param {{dp:number, challenge:number, challengeZero?:boolean}} gm
+ */
+export function dragonOutcome({ species, from, to }, gm = {}) {
+  const table = DRAGON_DRIVEN[species];
+  const step = Math.trunc(Number(to));
+  if (!table || !(step >= 0 && step < table.length)) return null;
+  const level = DRAGON_BASE_LEVEL[species] + step;
+  const before = { dp: Number(gm.dp) || 0, challenge: Math.max(0, Math.floor(Number(gm.challenge) || 0)), challengeZero: gm.challengeZero === true };
+  const base = { driven: table[step], level, before };
+  let fixed = null;
+  let source = "";
+  if (Number.isFinite(Number(from?.dpFixed)) && from?.dpFixed !== null && from?.dpFixed !== undefined) { fixed = Number(from.dpFixed); source = "recorded"; }
+  else if (before.dp > 0 && from?.builtInExample !== false && PUBLISHED_DRAGONS[`${species}:${from?.advancement}`]) { fixed = round1(before.dp - PUBLISHED_DRAGONS[`${species}:${from.advancement}`].driven); source = "published"; }
+  else if (before.dp > 0 && from?.builtInExample === false && SPECIES_FIXED[species] !== undefined) { fixed = SPECIES_FIXED[species]; source = "species"; }
+  if (fixed === null) return { ...base, recalculated: false, reason: "no-basis" };
+  const dp = round1(fixed + table[step]);
+  const nine = chapterNine(dp, level);
+  return { ...base, recalculated: true, fixed, source, after: { dp, challenge: nine.effectiveLevel, challengeZero: nine.effectiveLevel === 0, percent: nine.percent, xpm: nine.xpm } };
 }

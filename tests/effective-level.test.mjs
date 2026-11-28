@@ -1,11 +1,13 @@
 // node tests/effective-level.test.mjs
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { chapterNine, abilityDP, templateDP, templateOutcome, snapshotOf, storedEffectiveLevel } from "../scripts/effective-level.mjs";
+import { chapterNine, abilityDP, templateDP, templateOutcome, snapshotOf, storedEffectiveLevel, dragonOutcome } from "../scripts/effective-level.mjs";
+import { DRAGON_DRIVEN, PUBLISHED_DRAGONS, SPECIES_FIXED, DRAGON_BASE_LEVEL } from "../scripts/dragon-dp-data.mjs";
 import { TEMPLATE_DP } from "../scripts/template-dp-data.mjs";
 
 let n = 0;
 const t = (name, fn) => { fn(); n += 1; };
+const round = (x) => Math.round(x * 10) / 10;
 const human = (over = {}) => ({ type: "humanoid", size: "medium", level: 10, land: 25, fly: 0, abilities: Object.fromEntries(["strength", "constitution", "dexterity", "intelligence", "wisdom", "charisma"].map((k) => [k, { racial: 0, total: 0 }])), senses: [], attacks: [], ...over });
 
 t("Chapter 9: the band is inclusive at 90% and 110%", () => {
@@ -85,5 +87,49 @@ t("snapshot reads a Foundry-shaped actor", () => {
 });
 t("the stored fields are read by core's rule", () => {
   assert.equal(storedEffectiveLevel({ challenge: 0 }, 3), 3); assert.equal(storedEffectiveLevel({ challenge: 0, challengeZero: true }, 3), 0); assert.equal(storedEffectiveLevel({ challenge: 5, challengeZero: true }, 3), 5);
+});
+const pub = (species, step) => ({ species, advancement: step, builtInExample: true });
+t("dragon data: 8 species of 21 steps, 24 published dragons, each stored in the 0.47.2 table", () => {
+  assert.equal(Object.keys(DRAGON_DRIVEN).length, 8);
+  for (const steps of Object.values(DRAGON_DRIVEN)) assert.equal(steps.length, 21);
+  assert.equal(Object.keys(PUBLISHED_DRAGONS).length, 24);
+  const table = Object.values(JSON.parse(fs.readFileSync(new URL("../tools/data/codex-el-0.47.2.json", import.meta.url), "utf8")));
+  for (const [key, p] of Object.entries(PUBLISHED_DRAGONS)) {
+    const row = table.find((r) => r.name === p.name); assert.ok(row, p.name); assert.equal(row.dp, p.dp, p.name);
+    const [species, step] = key.split(":"); assert.equal(row.level, DRAGON_BASE_LEVEL[species] + Number(step), p.name);
+  }
+});
+t("a published Scaleborn advanced to Sovereign: its untouched part plus the table's figure", () => {
+  const o = dragonOutcome({ species: "cave", from: pub("cave", 0), to: 12 }, { dp: 322.5, challenge: 4 });
+  assert.equal(o.recalculated, true); assert.equal(o.source, "published"); assert.equal(o.fixed, 250);
+  assert.equal(o.after.dp, 586.5); assert.equal(o.level, 16); assert.equal(o.after.challenge, 27);
+});
+t("the youngest published dragons come back to their own figure at step 0 (Cave is 3 DP lower)", () => {
+  for (const species of Object.keys(DRAGON_DRIVEN)) {
+    const p = PUBLISHED_DRAGONS[`${species}:0`];
+    const o = dragonOutcome({ species, from: pub(species, 0), to: 0 }, { dp: p.dp, challenge: 1 });
+    assert.equal(o.after.dp, species === "cave" ? 319.5 : p.dp, species);
+    assert.equal(round(p.dp - p.driven), SPECIES_FIXED[species], species);
+  }
+});
+t("the five published dragons the table changes at their own age", () => {
+  const at = (species, step, level) => { const p = PUBLISHED_DRAGONS[`${species}:${step}`]; return dragonOutcome({ species, from: pub(species, step), to: step }, { dp: p.dp, challenge: 1 }).after.challenge; };
+  assert.deepEqual([at("guardian", 12), at("guardian", 6), at("cold", 12), at("light", 12), at("shade", 12)], [38, 23, 27, 28, 32]);
+});
+t("a dragon the framework has advanced uses the part it recorded, not its stored DP", () => {
+  const o = dragonOutcome({ species: "cave", from: { species: "cave", advancement: 12, builtInExample: false, dpFixed: 250 }, to: 0 }, { dp: 586.5, challenge: 27 });
+  assert.equal(o.source, "recorded"); assert.equal(o.after.dp, 319.5); assert.equal(o.after.challenge, 4);
+});
+t("a dragon advanced by an older version falls back to the species' figure", () => {
+  const o = dragonOutcome({ species: "fire", from: { species: "fire", advancement: 12, builtInExample: false }, to: 12 }, { dp: 468.5, challenge: 16 });
+  assert.equal(o.source, "species"); assert.equal(o.fixed, SPECIES_FIXED.fire); assert.equal(o.after.challenge, 30);
+});
+t("a dragon with nothing to work from is not recalculated", () => {
+  const o = dragonOutcome({ species: "sea", from: null, to: 6 }, { dp: 0, challenge: 0 });
+  assert.equal(o.recalculated, false); assert.equal(o.reason, "no-basis"); assert.equal(o.driven, DRAGON_DRIVEN.sea[6]);
+  assert.equal(dragonOutcome({ species: "sea", from: { species: "sea", advancement: 3, builtInExample: true }, to: 6 }, { dp: 400 }).recalculated, false);
+});
+t("an unknown species or step is nothing", () => {
+  assert.equal(dragonOutcome({ species: "bronze", from: null, to: 3 }, {}), null); assert.equal(dragonOutcome({ species: "cave", from: null, to: 21 }, {}), null);
 });
 console.log(`effective-level: ${n} tests passed`);

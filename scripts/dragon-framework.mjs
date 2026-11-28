@@ -1,3 +1,5 @@
+import { dragonOutcome } from "./effective-level.mjs";
+
 const MODULE_ID = "fiends-and-fables-prime";
 const FLAG_SCOPE = MODULE_ID;
 const FLAG_KEY = "dragon";
@@ -73,7 +75,15 @@ function movementUpdate(actor,movement){const out={};for(const k of ["land","bur
 function breathDistance(species,row){return species.breath.shape==="cone"?row.cone:row.line;}
 function baseAbilityName(n){const s=String(n??"").trim().toLowerCase().replace(/\s*\(.*?\)\s*$/,"");return s==="snowvision"?"snow vision":s;}
 function managedAbilityNames(species){return new Set([...(species.baseAbilities??[]),...species.abilities.map(x=>x.name)]);}
+// THE EFFECTIVE LEVEL FOLLOWS THE ADVANCEMENT (0.49.0). Advancing a dragon
+// changed its level and everything the Dragon Level Table sets, and left its
+// Effective Level where it was: a Talon advanced to Sovereign kept the
+// Talon's. The table-driven part of its Development Points is now replaced
+// with the figure for the new step and Chapter 9 is applied at the new level
+// (effective-level.mjs). A player-character dragon has no EL.
+const shownEL=(f,level)=>{const t=Math.max(0,Math.floor(Number(f?.challenge)||0));return t>0?t:(f?.challengeZero===true?0:level);};
 async function rebuildGenerated(actor,speciesKey,advancement){
+ const elBefore={flag:foundry.utils.deepClone(dragonData(actor)),gm:{dp:actor.system?.gm?.dp,challenge:actor.system?.gm?.challenge,challengeZero:actor.system?.gm?.challengeZero},level:Number(actor.system?.identity?.level)||0};
  const species=SPECIES[speciesKey];const row=ADVANCEMENT_TABLE[advancement];const level=species.baseLevel+advancement;
  const managed=managedAbilityNames(species);const olds=actor.items.filter(i=>marker(i)).map(i=>i.id);if(olds.length)await actor.deleteEmbeddedDocuments("Item",[...new Set(olds)]);
  const age=ageForAdvancement(advancement);const size=stepSize(species.baseSize,row.sizeSteps);const movement=speciesMovement(species,row);const classBonus=level<5?2:level<10?3:level<15?4:level<20?5:6;
@@ -98,14 +108,28 @@ async function rebuildGenerated(actor,speciesKey,advancement){
  if(outgrown.length)await actor.deleteEmbeddedDocuments("Item",outgrown);
  for(const name of eligible){if(actor.items.some(i=>sameAbility(i,name)))continue;await addAbility(actor,name);}
  await actor.setFlag(FLAG_SCOPE,FLAG_KEY,{...(dragonData(actor)??{}),species:speciesKey,subtype:"Dragon",advancement,ageCategory:age.name,chronologicalAge:actor.system?.identity?.age||age.years,builtInExample:false,sourceCalibration:dragonData(actor)?.sourceCalibration??{},waterGlideSpeed:species.key==="sea"?Math.floor(movement.swim/2):undefined,runtimeManaged:true});
- ui.notifications.info(`${actor.name}: ${species.name} advanced to Base +${advancement} (${age.name}), level ${level}. Ability-score points gained from normal level advancement are not auto-spent.`);return actor;
+ let elNote="";
+ if(actor.type==="npc"){
+  const el=dragonOutcome({species:speciesKey,from:elBefore.flag,to:advancement},elBefore.gm);
+  if(el?.recalculated){
+   await actor.update({"system.gm.dp":el.after.dp,"system.gm.challenge":el.after.challenge,"system.gm.challengeZero":el.after.challengeZero});
+   await actor.setFlag(FLAG_SCOPE,FLAG_KEY,{dpFixed:el.fixed});
+   elNote=` ${el.before.dp} to ${el.after.dp} DP; Effective Level ${shownEL(el.before,elBefore.level)} to ${shownEL(el.after,level)}.${el.source==="species"?" This dragon was advanced by an earlier version, so the species\u2019 own figure was used for the part advancement does not change.":""}`;
+  }else if(el){
+   elNote=` Effective Level not recalculated: this dragon has no Development Point figure to work from. The Dragon Level Table part is worth ${el.driven} DP at this step; set the EL on the GM tab.`;
+   ui.notifications.warn(`${actor.name}: ${species.name} advanced to Base +${advancement} (${age.name}), level ${level}.${elNote} Ability-score points gained from normal level advancement are not auto-spent.`);elNote=null;
+  }
+ }
+ if(elNote!==null)ui.notifications.info(`${actor.name}: ${species.name} advanced to Base +${advancement} (${age.name}), level ${level}.${elNote} Ability-score points gained from normal level advancement are not auto-spent.`);return actor;
 }
 function inferSpecies(actor){const race=String(actor?.system?.identity?.race??"").toLowerCase();if(race.includes("shade dragon"))return"shade";if(race.includes("sea dragon"))return"sea";if(race.includes("light dragon"))return"light";if(race.includes("guardian dragon"))return"guardian";if(race.includes("forest dragon"))return"forest";if(race.includes("fire dragon"))return"fire";if(race.includes("cold dragon"))return"cold";if(race.includes("cave dragon"))return"cave";return"cave";}
 async function advance(actor,advancement,options={}){if(!actor)throw new Error("Actor required");advancement=Number(advancement);if(!Number.isInteger(advancement)||advancement<0||advancement>20)throw new Error("Advancement must be an integer from 0 to 20.");const d=dragonData(actor);const speciesKey=options.species??d?.species??inferSpecies(actor);if(!SPECIES[speciesKey])throw new Error(`Unsupported dragon species: ${speciesKey}`);const race=String(actor.system?.identity?.race??"").toLowerCase();if(!race.includes(SPECIES[speciesKey].name.toLowerCase()))throw new Error(`This Actor is not built with the ${SPECIES[speciesKey].name} Race. Species switching is intentionally blocked so racial traits are not silently replaced.`);return rebuildGenerated(actor,speciesKey,advancement);}
 async function setAge(actor,category,options={}){const a=AGE_CATEGORIES.find(x=>x.name.toLowerCase()===String(category).toLowerCase());if(!a)throw new Error(`Unknown dragon age category: ${category}`);if(options.ageOnly){await actor.setFlag(FLAG_SCOPE,FLAG_KEY,{...(dragonData(actor)??{}),ageCategory:a.name});return actor;}return advance(actor,a.advancement,options);}
 async function open(actor){if(!actor)return;const d=dragonData(actor)??{};const speciesKey=d.species??inferSpecies(actor);const species=SPECIES[speciesKey];const options=AGE_CATEGORIES.map(a=>`<option value="${a.advancement}" ${Number(d.advancement??0)===a.advancement?"selected":""}>${a.name} (normal Base +${a.advancement}; ${a.years} years)</option>`).join("");const content=`<p><strong>${actor.name}</strong></p><p><strong>Species:</strong> ${species.name}</p><p>Dragon advancement changes mechanical level and growth. Chronological age remains separately editable; the source allows age and advancement to diverge.</p><div class="form-group"><label>Normal age / advancement</label><select name="advancement">${options}</select></div><div class="form-group"><label>Exact advancement (0–20)</label><input name="exact" type="number" min="0" max="20" value="${Number(d.advancement??0)}"></div><p><em>The framework follows the generic Dragon Level Table. Printed worked-example exceptions are not propagated to other dragons, and normal level-based Ability Score points are never auto-spent.</em></p>`;return foundry.applications.api.DialogV2.prompt({window:{title:"Fiends & Fables Dragon Advancement"},content,ok:{label:"Apply",callback:(event,button,dialog)=>{const exactEl=dialog.element.querySelector('[name="exact"]');const sel=dialog.element.querySelector('[name="advancement"]');const exact=Number(exactEl?.value);const chosen=Number(sel?.value);const current=Number(d.advancement??0);const target=(Number.isInteger(exact)&&exact!==current)?exact:(Number.isInteger(chosen)?chosen:exact);return advance(actor,target,{species:speciesKey});}}});}
 function addSheetButton(app,html){const actor=app.actor??app.document;if(!actor||!isDragon(actor))return;const root=html instanceof HTMLElement?html:html?.[0];if(!root||root.querySelector('[data-ffp-dragon]'))return;const header=root.querySelector('.window-header');if(!header)return;const b=document.createElement('button');b.type='button';b.dataset.ffpDragon='1';b.className='header-control';b.innerHTML='<i class="fas fa-dragon"></i><span>Dragon</span>';b.addEventListener('click',ev=>{ev.preventDefault();open(actor)});const close=header.querySelector('[data-action="close"]');if(close)close.before(b);else header.appendChild(b);}
-Hooks.once("init",()=>{const ns=game.fiendsAndFablesPrime??={};ns.dragons={ageCategories:AGE_CATEGORIES,advancementTable:ADVANCEMENT_TABLE,species:SPECIES,advance,setAge,open,isDragon};});
+Hooks.once("init",()=>{const ns=game.fiendsAndFablesPrime??={};ns.dragons={ageCategories:AGE_CATEGORIES,advancementTable:ADVANCEMENT_TABLE,species:SPECIES,advance,setAge,open,isDragon,
+  // The DP and EL an advancement step would give this dragon, without advancing it.
+  effectiveLevel:(actor,step)=>dragonOutcome({species:dragonData(actor)?.species??inferSpecies(actor),from:dragonData(actor),to:step},actor?.system?.gm??{})};});
 Hooks.on("renderTRGActorSheet",addSheetButton);
 function addDragonDirectoryContext(_html,entries){if(!Array.isArray(entries)||entries.some(e=>e.ffpDragons))return;entries.push({name:"Fiends & Fables Dragon Advancement",icon:'<i class="fas fa-dragon"></i>',ffpDragons:true,condition:entry=>{const el=entry?.[0]??entry;const id=el?.dataset?.documentId??el?.dataset?.entryId??el?.dataset?.actorId;const a=game.actors.get(id);return!!(a&&isDragon(a));},callback:entry=>{const el=entry?.[0]??entry;const id=el?.dataset?.documentId??el?.dataset?.entryId??el?.dataset?.actorId;const a=game.actors.get(id);if(a)open(a);}});}
 Hooks.on("getActorContextOptions",addDragonDirectoryContext);

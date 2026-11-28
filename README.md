@@ -4,6 +4,10 @@ Foundry VTT module for TRG Prime: the Fiends & Fables 3.0 creature compendium (2
 
 ## Changelog
 
+### 0.49.0 — 28 November 2026
+
+Dragon advancement recalculates the Effective Level. Advancing a true dragon changed its level and everything the Dragon Level Table sets, and left its EL where it was. The module now keeps the part of the dragon's Development Points that advancement does not touch, replaces the table-driven part (size, Speeds, ability modifiers, natural DR, natural attacks, progression abilities, repertoire) with the figure for the new step, and applies Chapter 9 at the new level. The table for the eight species and 21 steps, the repertoire rule and ten ability values were approved by Graham and are in `reports/Dragon-Advancement-DP.md`. A published dragon that is never advanced keeps its stored EL; because the Dragon Level Table is followed over the printed examples, rebuilding one at its own age changes five of them (Guardian Sovereign 36 to 38, Guardian Talon 22 to 23, Cold Sovereign 25 to 27, Light Sovereign 27 to 28, Shade Mature 30 to 32). A dragon with no DP figure to work from keeps its EL and gets a warning. `tests/effective-level.test.mjs` now has 25 tests.
+
 ### 0.48.1 — 28 November 2026
 
 A removed template stayed recorded as applied. Found in the 0.48.0 live test: after removing a template the creature's statistics, EL and DP were restored, but the template's record stayed in the actor's flags, so the Template Manager still showed it as applied and it could not be applied again. The record was written back with a call that merges, which cannot take a key out. The flag is now cleared and whatever remains is written back. The defect was already in 0.47.2 and earlier; an actor left in that state is put right by removing the template once more in 0.48.1.
