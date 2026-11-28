@@ -20,15 +20,20 @@ const fails = []; const ok = (cond, text) => { if (!cond) fails.push(text); };
 function chapter9(dp, level) { const n = BigInt(Math.round(dp * 1000)), d = 250000n; const ceil = (a, b) => (a + b - 1n) / b; let s = 0n;
   if (n * 100n > 110n * d) s = ceil(n * 100n - 110n * d, 20n * d); else if (n * 100n < 90n * d) s = -ceil(90n * d - n * 100n, 20n * d);
   if (s < -5n) s = -5n; return Math.max(0, Number(BigInt(level) * (10n + s) / 10n)); }
+// SUPERSEDED BY A LATER VERSION. A creature whose content changed after 0.47.2
+// has a new DP figure and audit record; the later version's own verifier checks
+// them. Its level, Effective Level and EL 0 marker are still checked here.
+//   Human Ghost: 0.49.1 added Wail of the Departed (303.5 to 312.5 DP; EL still 5). tools/verify-grants-0.49.1.mjs
+const SUPERSEDED = new Set(["Human Ghost"]);
 const rows = await readRaw(path.join(ROOT, "packs", "creatures"));
 let actors = 0, firm = 0;
 for (const [k, a] of rows) { if (!k.startsWith("!actors!")) continue; actors++; const row = TABLE[a._id];
   ok(!!row, `${a.name}: not in the table`); if (!row) continue;
   ok(Number(a.system.identity.level) === row.level, `${a.name}: level ${a.system.identity.level} is not the audited ${row.level}`);
   ok(a.system.gm.challenge === row.el, `${a.name}: stored EL ${a.system.gm.challenge}, expected ${row.el}`);
-  ok(a.system.gm.dp === (row.firm ? row.dp : 0), `${a.name}: stored DP ${a.system.gm.dp}`);
+  ok(SUPERSEDED.has(a.name) || a.system.gm.dp === (row.firm ? row.dp : 0), `${a.name}: stored DP ${a.system.gm.dp}`);
   ok((a.system.gm.challengeZero === true) === (row.el === 0) && (row.el === 0 || !("challengeZero" in a.system.gm)), `${a.name}: EL 0 marker ${a.system.gm.challengeZero} at EL ${row.el}`);
-  ok(JSON.stringify(a.flags?.[SCOPE]?.codex) === JSON.stringify(codexFlag(row)), `${a.name}: audit record differs`);
+  ok(SUPERSEDED.has(a.name) || JSON.stringify(a.flags?.[SCOPE]?.codex) === JSON.stringify(codexFlag(row)), `${a.name}: audit record differs`);
   ok(chapter9(row.dp, row.level) === row.codexEL, `${a.name}: Chapter 9 gives ${chapter9(row.dp, row.level)} from ${row.dp} DP, table says ${row.codexEL}`);
   ok(chapter9(row.dpLow, row.level) === row.elLow && chapter9(row.dpHigh, row.level) === row.elHigh, `${a.name}: range ELs do not follow from the DP range`);
   ok(row.firm === (row.elLow === row.elHigh && row.elLow === row.codexEL), `${a.name}: firm flag inconsistent`);
