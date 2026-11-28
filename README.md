@@ -4,6 +4,10 @@ Foundry VTT module for TRG Prime: the Fiends & Fables 3.0 creature compendium (2
 
 ## Changelog
 
+### 0.47.1 — 28 November 2026
+
+The provisional creatures recalculated. Graham approved the twelve proposed Development Point values for components the Codex does not price (ability modifiers beyond ±4, casting on a class with no magic variant, flat attack and Defence bonuses, saving-throw penalties, Incorporeal, High Magic, true dragon breath, the Chapter 8 §24 method for other damaging abilities, secondary damage on natural attacks, resistance to all damage and to magic, and ranged natural attacks). With those fixed, 50 of the 68 creatures left at their printed EL in 0.47.0 have a firm Codex result and take it; 42 stored ELs change. 276 creatures are now at their Codex-derived EL (175 above the printed EL, 8 below, 93 equal) and 18 stay at the printed EL. The 21 creatures whose EL is 0 carry `system.gm.challengeZero`, which TRG Prime 3.719.1 reads as EL 0; older cores ignore it and budget them at their level. No statistic, ability, item or ID changed. Details, including every figure the §24 method produced, are in `reports/Fiends-and-Fables-Prime-0.47.1-Report.md`.
+
 ### 0.47.0 — 28 November 2026
 
 Effective Levels from the creature balance audit, by Graham's decisions of 28 November. The stored EL (`system.gm.challenge`), which the core encounter tools read, is set on every creature: 226 take their Codex-derived EL (137 rise, 4 fall, 85 already matched the book), and 68 whose Codex result still depends on unpriced components take the EL printed in Fiends & Fables 3.0. Before this, the field disagreed with the book on 135 creatures. Audited Development Points and the audit record are stored on each actor. Creature Class feats are free in the ledger. No statistic, ability, item or ID changed. Details are in `reports/Fiends-and-Fables-Prime-0.47.0-Report.md`.
@@ -22,6 +26,7 @@ Joint TRG Prime Codex / Fiends & Fables audit, verified with TRG Prime 3.698.4. 
 
 ## Development
 
+- `tools/codex-el-0.47.1.mjs` applies the 0.47.1 Effective Levels from `tools/data/codex-el-0.47.1.json` (idempotent; `--check`), and `tools/verify-codex-el-0.47.1.mjs` verifies them against a 0.46.2 `packs/creatures` folder. They supersede the 0.47.0 pair, which now reports differences because the pack has moved on.
 - `tools/codex-el-0.47.0.mjs` applies the 0.47.0 Effective Levels from `tools/data/codex-el-0.47.0.json` (idempotent; `--check`), and `tools/verify-codex-el-0.47.0.mjs` verifies them and, given a 0.46.2 `packs/creatures` folder, proves nothing else changed.
 - `tools/joint-audit-0.46.0.mjs` applies the 0.46.0 data repairs; it is idempotent, and `--check` reports what it would change. `tools/verify-joint-audit-0.46.0.mjs` verifies them. Both need `classic-level`: set `CLASSIC_LEVEL_ROOT` to a folder whose `node_modules` has it, such as a TRG Prime checkout.
 - `tools/returned-essence-0.46.2.mjs`: the 0.46.2 Returned Essence data.
