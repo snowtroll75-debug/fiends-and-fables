@@ -4,6 +4,14 @@ Foundry VTT module for TRG Prime: the Fiends & Fables 3.0 creature compendium (2
 
 ## Changelog
 
+### 0.50.1 — 1 December 2026
+
+The filter's last line was hidden. Foundry draws the compendium's banner 36 pixels up, under the window header; with the filter between the two, the banner covered the line that says how many creatures are shown. Found in the 0.50.0 live test (and true of the older Type filter too). The banner now starts below the filter.
+
+### 0.50.0 — 1 December 2026
+
+The Creatures compendium can be filtered and sorted by level and by Effective Level. Graham ruled on 1 December 2026 that what a conjure spell (or Animate Dead and the like) may call is set by the creature's EL, not its level, so the GM needs to find creatures by EL. The filter above the list, which had Creature Type only, now also has a lowest and highest **Level**, a lowest and highest **Effective Level (EL)**, and a **Sort by** (name; level or EL, lowest or highest first). Every row shows both numbers ("Lv 6 · EL 4"). To see what a casting limited to EL 4 may call: choose the type and put 4 in the second EL box. The EL is the stored one the core's encounter tools read. In this book 131 creatures have an EL below their level and 108 above it. No creature, statistic or pack changed; `data/creature-type-index.json` now carries each creature's EL and is built from the pack by `tools/build-creature-index.mjs`.
+
 ### 0.49.0 — 28 November 2026
 
 Dragon advancement recalculates the Effective Level. Advancing a true dragon changed its level and everything the Dragon Level Table sets, and left its EL where it was. The module now keeps the part of the dragon's Development Points that advancement does not touch, replaces the table-driven part (size, Speeds, ability modifiers, natural DR, natural attacks, progression abilities, repertoire) with the figure for the new step, and applies Chapter 9 at the new level. The table for the eight species and 21 steps, the repertoire rule and ten ability values were approved by Graham and are in `reports/Dragon-Advancement-DP.md`. A published dragon that is never advanced keeps its stored EL; because the Dragon Level Table is followed over the printed examples, rebuilding one at its own age changes five of them (Guardian Sovereign 36 to 38, Guardian Talon 22 to 23, Cold Sovereign 25 to 27, Light Sovereign 27 to 28, Shade Mature 30 to 32). A dragon with no DP figure to work from keeps its EL and gets a warning. `tests/effective-level.test.mjs` now has 25 tests.
