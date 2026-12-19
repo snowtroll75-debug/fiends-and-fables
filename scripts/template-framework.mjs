@@ -207,10 +207,13 @@ async function moduleTemplateDocument(key) {
   return pack.getDocument(hit._id);
 }
 
+// Filed as Creature, as the dragon framework files its abilities, so the TRG Prime
+// sheet shows them under Creature Abilities (0.50.3; it was "Creature Template",
+// which the sheet does not know and showed as Uncategorised).
 function makeAbility(name, key, description = COMMON[name] ?? "Fiends & Fables template ability.") {
   return {
     name, type: "ability", img: "icons/svg/aura.svg",
-    system: { source: "TRG Prime Fiends & Fables 2.7", category: "Creature Template", tier: "", level: 0, prerequisites: "", active: true, description, usesPerDay: "", bonusUses: 0, usesValue: 0, sourceRace: "", sourceClass: "", traits: "" },
+    system: { source: "TRG Prime Fiends & Fables 2.7", category: "Creature", tier: "", level: 0, prerequisites: "", active: true, description, usesPerDay: "", bonusUses: 0, usesValue: 0, sourceRace: "", sourceClass: "", traits: "" },
     flags: templateFlags(key)
   };
 }
