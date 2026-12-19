@@ -1,0 +1,69 @@
+{
+  "source": "Each ability's own text prints its traits in brackets after its name (or its AP cost); its Traits field was blank. Graham, 19 December 2026: \"fill in the blank trait fields\".",
+  "abilities": [
+    {
+      "actor": "3b2fe6d148399dc7",
+      "creature": "Quasit",
+      "item": "c1b596203123bbe4",
+      "name": "Quasit Shifting",
+      "printed": "(alteration, concentrate, divinity, polymorph)",
+      "traits": "Alteration, Concentrate, Divinity, Polymorph"
+    },
+    {
+      "actor": "3dee56aa17bc60af",
+      "creature": "Marilith",
+      "item": "5435728d0c08f69a",
+      "name": "Aura of Command",
+      "printed": "(aura, divinity, enchantment)",
+      "traits": "Aura, Divinity, Enchantment"
+    },
+    {
+      "actor": "3dee56aa17bc60af",
+      "creature": "Marilith",
+      "item": "ce4458e033dd9d41",
+      "name": "Storm of Blades",
+      "printed": "(attack)",
+      "traits": "Attack"
+    },
+    {
+      "actor": "8cd476fabf0dfac4",
+      "creature": "Succubus",
+      "item": "3232a7270fb3d3e6",
+      "name": "Draining Kiss",
+      "printed": "(aura, divinity, emotion)",
+      "traits": "Aura, Divinity, Emotion"
+    },
+    {
+      "actor": "8cd476fabf0dfac4",
+      "creature": "Succubus",
+      "item": "87a5d14e4613db04",
+      "name": "Embrace",
+      "printed": "(attack)",
+      "traits": "Attack"
+    },
+    {
+      "actor": "8cd476fabf0dfac4",
+      "creature": "Succubus",
+      "item": "9b25a9ecb31e8afa",
+      "name": "Aura of Seduction",
+      "printed": "(divinity, enchantment, mental, word)",
+      "traits": "Divinity, Enchantment, Mental, Word"
+    },
+    {
+      "actor": "8ec1f5e3ad7aecef",
+      "creature": "Cheetah",
+      "item": "3a105c7fcb38feda",
+      "name": "Sprint",
+      "printed": "(attack, movement)",
+      "traits": "Attack, Movement"
+    },
+    {
+      "actor": "f80f7e1dcc23d322",
+      "creature": "Khavar",
+      "item": "14d8b1f478983cc2",
+      "name": "Aura of Paranoia",
+      "printed": "(aura, divinity, mental)",
+      "traits": "Aura, Divinity, Mental"
+    }
+  ]
+}

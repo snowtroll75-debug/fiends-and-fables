@@ -4,6 +4,10 @@ Foundry VTT module for TRG Prime: the Fiends & Fables 3.0 creature compendium (2
 
 ## Changelog
 
+### 0.50.2 — 19 December 2026
+
+Blank Traits fields filled from the abilities' own text. Eight creature abilities print their traits in brackets after their name or AP cost, but their Traits field was blank, so the core could not see them. Found when the Marilith's Aura of Command had no aura on/off toggle (TRG Prime 3.721.89 and later read the Traits field). Graham, 19 December 2026: "fill in the blank trait fields". Filled: Marilith — Aura of Command (Aura, Divinity, Enchantment), Storm of Blades (Attack); Succubus — Draining Kiss (Aura, Divinity, Emotion), Embrace (Attack), Aura of Seduction (Divinity, Enchantment, Mental, Word); Quasit — Quasit Shifting (Alteration, Concentrate, Divinity, Polymorph); Khavar — Aura of Paranoia (Aura, Divinity, Mental); Cheetah — Sprint (Attack, Movement). Every other blank Traits field belongs to an item whose text prints no traits and is left blank. Only those eight fields changed (all 8,577 pack rows compared). Creatures already placed in a world keep their old copy: drag in a fresh one, or the core's toggle reads the printed traits anyway. Script `tools/printed-traits-0.50.2.mjs`, check `tools/verify-printed-traits-0.50.2.mjs`, report `reports/Fiends-and-Fables-Prime-0.50.2-Report.md`.
+
 ### 0.50.1 — 1 December 2026
 
 The filter's last line was hidden. Foundry draws the compendium's banner 36 pixels up, under the window header; with the filter between the two, the banner covered the line that says how many creatures are shown. Found in the 0.50.0 live test (and true of the older Type filter too). The banner now starts below the filter.
