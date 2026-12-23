@@ -1,6 +1,6 @@
 # Fiends & Fables Prime 0.50.6
 
-23 December 2026. Not released: on the branch `api-check` and in the installed copy.
+23 December 2026. Released at Graham's instruction the same day ("Yes please release all").
 
 The template API gains `check(actor, key)`. It returns the reason a template would be refused on an actor, or null, by running the check `apply` already makes. Nothing is written.
 
