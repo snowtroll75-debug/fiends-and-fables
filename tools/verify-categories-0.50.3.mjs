@@ -33,7 +33,8 @@ check("the decided categories are Class, General or Racial only", Object.values(
 check("every template is a Creature ability", templates.every((t) => t.type === "ability" && t.system.category === "Creature"));
 const fw = fs.readFileSync(path.join(ROOT, "scripts", "template-framework.mjs"), "utf8");
 check("a template's granted abilities are created as Creature", /category: "Creature", tier: ""/.test(fw) && !/Creature Template/.test(fw.replace(/\/\/.*$/gm, "")));
-check("0.50.3 in module.json", JSON.parse(fs.readFileSync(path.join(ROOT, "module.json"), "utf8")).version === "0.50.3");
+// 0.50.3 or a later version: the check failed the moment the next version was cut.
+check("0.50.3 or later in module.json", (() => { const [a, b, c] = JSON.parse(fs.readFileSync(path.join(ROOT, "module.json"), "utf8")).version.split(".").map(Number); return a > 0 || b > 50 || (b === 50 && c >= 3); })());
 
 if (failures.length) { console.log(`verify-categories-0.50.3: ${pass} passed, ${failures.length} FAILED`); for (const f of failures) console.log(`  ✗ ${f}`); process.exit(1); }
 console.log(`verify-categories-0.50.3: ${pass} checks — all green.`);

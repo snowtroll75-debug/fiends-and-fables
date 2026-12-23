@@ -15,6 +15,9 @@ const check = (label, ok, detail = "") => { if (ok) pass++; else failures.push(`
 const { top } = assemble(await readRaw(path.join(ROOT, "packs", "creatures")));
 const actors = top.filter((t) => t.kind === "actors").map((t) => t.doc);
 const elOf = (a) => { const gm = a.system.gm; return Number(gm.challenge) > 0 ? Number(gm.challenge) : gm.challengeZero === true ? 0 : Number(a.system.identity.level); };
+// 0.50.4: "New codex figures" (Graham, 22 December 2026) moved the stored Development Points of 23 creatures.
+// The change each took is read from that version's own table; tools/verify-categories-0.50.4.mjs checks the figures.
+const LATER_0504 = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(ROOT, "tools", "data", "categories-0.50.4.json"), "utf8")).creatures.map((r) => [r.name, Math.round((r.dp - r.dpBefore) * 10) / 10]));
 const table = JSON.parse(fs.readFileSync(path.join(ROOT, "tools", "data", "rulings-0.49.7.json"), "utf8")).creatures;
 const { TEMPLATE_DP } = await import("../scripts/template-dp-data.mjs");
 
@@ -29,7 +32,8 @@ check("only Shade Walker changes Effective Level", table.filter((r) => r.effecti
 for (const row of table) {
   const actor = actors.find((a) => a._id === row.id);
   check(`${row.name}: found by its id`, actor?.name === row.name);
-  check(`${row.name}: ${row.dp} DP stored and recorded`, Number(actor?.system.gm.dp) === row.dp && actor?.flags[MODULE].codex.dp === row.dp);
+  const now = Math.round((row.dp + (LATER_0504[row.name] ?? 0)) * 10) / 10;
+  check(`${row.name}: ${now} DP stored and recorded`, Number(actor?.system.gm.dp) === now && actor?.flags[MODULE].codex.dp === now);
   check(`${row.name}: Effective Level ${row.effectiveLevel} stored and recorded`, actor && elOf(actor) === row.effectiveLevel && actor.flags[MODULE].codex.effectiveLevel === row.effectiveLevel);
   check(`${row.name}: the ruling is recorded`, /further rulings of 28 November 2026/.test(actor?.flags[MODULE].codex.rulings0497 ?? ""));
 }
