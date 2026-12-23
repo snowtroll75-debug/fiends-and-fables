@@ -1,0 +1,235 @@
+{
+ "note": "Stored Development Points after Graham's ruling of 22 December 2026 (\"New codex figures\"). Fiends & Fables Prime 0.50.3 gave a category to 206 feats and abilities that had none. The Codex prices a creature's feats by category (a scheduled General feat and a Class feat are free; an additional feat is priced by its category), so 23 creatures' Codex ledgers moved away from the Development Points stored on them. The Codex figures stand. Two Effective Levels change: Oceanidh Hunter, 5 to 4, and Glimmerwick, 1 to 2. Produced by the Codex 0.4.0 engine from the 0.50.3 pack.",
+ "creatures": [
+  {
+   "id": "010fef961709b9ef",
+   "name": "Nocturnus",
+   "level": 10,
+   "dpBefore": 461,
+   "dp": 456,
+   "effectiveLevelBefore": 14,
+   "effectiveLevel": 14,
+   "reason": "Valued by TRG Prime Codex 0.4.0 with the feat and ability categories set in 0.50.3; feat rows now: Feat: Weapon Focus (source group unspecified) (general) +4; General feats from level progression (4) -16; Printed Class feats are free (1) -6; Alertness +4; Combat Reflexes +6; Natural Leader +4; Toughness +4"
+  },
+  {
+   "id": "193feb0260c21b16",
+   "name": "Luporal",
+   "level": 6,
+   "dpBefore": 387,
+   "dp": 382,
+   "effectiveLevelBefore": 7,
+   "effectiveLevel": 7,
+   "reason": "Valued by TRG Prime Codex 0.4.0 with the feat and ability categories set in 0.50.3; feat rows now: General feats from level progression (3) -12; Alertness +4; Iron Will +4; Experienced Tracker +4"
+  },
+  {
+   "id": "245b94aa1e7f6d90",
+   "name": "Azur",
+   "level": 2,
+   "dpBefore": 224,
+   "dp": 223,
+   "effectiveLevelBefore": 1,
+   "effectiveLevel": 1,
+   "reason": "Valued by TRG Prime Codex 0.4.0 with the feat and ability categories set in 0.50.3; feat rows now: Feat: Toughness I (general) +4; Feat: Weapon Focus (Hammer) (general) +4; General feats from level progression (1) -4; Printed Class feats are free (1) -6; Iron Hide +5; Iron Walker +5; Iron Will +4; Power Attack +6"
+  },
+  {
+   "id": "3dee56aa17bc60af",
+   "name": "Marilith",
+   "level": 17,
+   "dpBefore": 499,
+   "dp": 495,
+   "effectiveLevelBefore": 25,
+   "effectiveLevel": 25,
+   "reason": "Valued by TRG Prime Codex 0.4.0 with the feat and ability categories set in 0.50.3; feat rows now: Feat: Combat Defence is printed as a general feat; the catal -2; Feat: Critical Focus is printed as a general feat; the catal -2; Feat: Weapon Focus (Sword) (general) +4; Class feat: Weapon Specialisation (Sword) +0; General feats from level progression (3) -12; Printed Class feats are free (4) -24; Charismatic Caster +6; Combat Defence +6; Combat Reflexes +6; Combat Reflexes, Improved +6; Critical Focus +6; Weapon Mastery +6"
+  },
+  {
+   "id": "46ef13f9c354e55f",
+   "name": "Hantya",
+   "level": 13,
+   "dpBefore": 463.5,
+   "dp": 459.5,
+   "effectiveLevelBefore": 18,
+   "effectiveLevel": 18,
+   "reason": "Valued by TRG Prime Codex 0.4.0 with the feat and ability categories set in 0.50.3; feat rows now: Feat: Weapon Focus (Brawling) (general) +4; General feats from level progression (2) -8; Printed Class feats are free (4) -24; Cleave +6; Combat Reflexes +6; Combat Reflexes, Improved +6; Power Attack +6; Silver Tongue +4"
+  },
+  {
+   "id": "4a411d6c5ffb22fb",
+   "name": "Thel",
+   "level": 10,
+   "dpBefore": 421.5,
+   "dp": 416.5,
+   "effectiveLevelBefore": 13,
+   "effectiveLevel": 13,
+   "reason": "Valued by TRG Prime Codex 0.4.0 with the feat and ability categories set in 0.50.3; feat rows now: Feat: Shadowing is printed as a general feat; the catalogue  -2; Feat: Skill Focus (Sneak) (general) +4; General feats from level progression (5) -20; Printed Class feats are free (5) -30; Agile Strikes +6; Charismatic Caster +6; Combat Reflexes +6; Iron Will +4; Lightning Reflexes +4; Practised Killer +6; Shadowing +6; Skirmish +6; Weapon Finesse +4"
+  },
+  {
+   "id": "69add1e236e3011b",
+   "name": "Dracoral",
+   "level": 20,
+   "dpBefore": 704,
+   "dp": 699,
+   "effectiveLevelBefore": 38,
+   "effectiveLevel": 38,
+   "reason": "Valued by TRG Prime Codex 0.4.0 with the feat and ability categories set in 0.50.3; feat rows now: General feats from level progression (3) -12; Printed Class feats are free (1) -6; Iron Will +4; Instinctive Defence +4; Accurate Spell +6; Alertness +4"
+  },
+  {
+   "id": "6ec662d26343a57f",
+   "name": "Oceanidh Hunter",
+   "level": 6,
+   "dpBefore": 188.4,
+   "dp": 173.4,
+   "effectiveLevelBefore": 5,
+   "effectiveLevel": 4,
+   "reason": "Valued by TRG Prime Codex 0.4.0 with the feat and ability categories set in 0.50.3; feat rows now: Class feat: Hunt Prey +0; Feat: Skill Focus (Track) (general) +4; Class feat: Trap Finder +0; Class feat: Favoured Terrain (Aquatic) +0; General feats from level progression (3) -12; Printed Class feats are free (1) -6; Great Fortitude +4; Iron Will +4; Sudden Charge +6; Toughness +4"
+  },
+  {
+   "id": "7797a94d5915a7f4",
+   "name": "Cyclops",
+   "level": 5,
+   "dpBefore": 194.5,
+   "dp": 179.5,
+   "effectiveLevelBefore": 4,
+   "effectiveLevel": 4,
+   "reason": "Valued by TRG Prime Codex 0.4.0 with the feat and ability categories set in 0.50.3; feat rows now: Class feat: Hunt Prey +0; Class feat: Hunter’s Method +0; Feat: Toughness I (general) +4; Class feat: Trap Finder +0; General feats from level progression (3) -12; Printed Class feats are free (3) -18; Alertness +4; Cleave +6; Iron Will +4; Power Attack +6; Swipe +6"
+  },
+  {
+   "id": "98f64cca3dba9c92",
+   "name": "Cockatrice",
+   "level": 3,
+   "dpBefore": 138.5,
+   "dp": 133.5,
+   "effectiveLevelBefore": 2,
+   "effectiveLevel": 2,
+   "reason": "Valued by TRG Prime Codex 0.4.0 with the feat and ability categories set in 0.50.3; feat rows now: General feats from level progression (2) -8; Instinctive Defence +4; Weapon Finesse +4"
+  },
+  {
+   "id": "CQOGUzXoRsRpsN4T",
+   "name": "Kobold Elite",
+   "level": 4,
+   "dpBefore": 122.5,
+   "dp": 121.5,
+   "effectiveLevelBefore": 2,
+   "effectiveLevel": 2,
+   "reason": "Valued by TRG Prime Codex 0.4.0 with the feat and ability categories set in 0.50.3; feat rows now: General feats from level progression (2) -8; Printed Class feats are free (4) -24; Agile Strikes +6; Mobility +6; Practised Killer +6; Toughness +4; Weapon Finesse +4; Fleet Footed +4; Stealthy Strike +6"
+  },
+  {
+   "id": "FIfCD65aQnvOid4B",
+   "name": "Minotaur",
+   "level": 6,
+   "dpBefore": 201.9,
+   "dp": 200.9,
+   "effectiveLevelBefore": 5,
+   "effectiveLevel": 5,
+   "reason": "Valued by TRG Prime Codex 0.4.0 with the feat and ability categories set in 0.50.3; feat rows now: General feats from level progression (3) -12; Printed Class feats are free (4) -24; Combat Reflexes +6; Iron Will +4; Lightning Reflexes +4; Mobility +6; Power Attack +6; Survivalist +4; Swipe +6; Toughness +4; Bestial Resilience +5; Mettle +4; Unyielding Tenacity +5"
+  },
+  {
+   "id": "HVrZkU8HjPK0tOte",
+   "name": "Morndulir Soldier",
+   "level": 6,
+   "dpBefore": 174.9,
+   "dp": 164.9,
+   "effectiveLevelBefore": 4,
+   "effectiveLevel": 4,
+   "reason": "Valued by TRG Prime Codex 0.4.0 with the feat and ability categories set in 0.50.3; feat rows now: Feat: Weapon Focus (Hammer) (general) +4; General feats from level progression (3) -12; Printed Class feats are free (4) -24; Bravery +6; Combat Reflexes +6; Improved Initiative +4; Power Attack +6; Skirmish +6; Toughness +4; Earthbound Might +5; Iron Walker +5"
+  },
+  {
+   "id": "KVYM2mIA1tGJMpWz",
+   "name": "War Horse",
+   "level": 3,
+   "dpBefore": 163,
+   "dp": 158,
+   "effectiveLevelBefore": 2,
+   "effectiveLevel": 2,
+   "reason": "Valued by TRG Prime Codex 0.4.0 with the feat and ability categories set in 0.50.3; feat rows now: Feat: Armour Proficiency Light & Medium (general) +4; General feats from level progression (1) -4; Printed Class feats are free (1) -6; Bravery +6"
+  },
+  {
+   "id": "QOP5p4sEqjlqLC9p",
+   "name": "Lustrian Khrissk",
+   "level": 6,
+   "dpBefore": 215.4,
+   "dp": 186.4,
+   "effectiveLevelBefore": 5,
+   "effectiveLevel": 5,
+   "reason": "Valued by TRG Prime Codex 0.4.0 with the feat and ability categories set in 0.50.3; feat rows now: Class feat: Hunt Prey +0; Class feat: Hunter’s Method +0; Class feat: Trap Finder +0; General feats from level progression (3) -12; Printed Class feats are free (5) -30; Aura of Power +5; Bravery +6; Combat Reflexes +6; Great Fortitude +4; Iron Will +4; Thief +8; Toughness +4; Favoured Terrain +6; Skirmish +6; Stealthy Strike +6; Sure Footed +5"
+  },
+  {
+   "id": "XWMxIMgKiiGWVDF2",
+   "name": "Glimmerwick",
+   "level": 2,
+   "dpBefore": 224.5,
+   "dp": 225.5,
+   "effectiveLevelBefore": 1,
+   "effectiveLevel": 2,
+   "reason": "Valued by TRG Prime Codex 0.4.0 with the feat and ability categories set in 0.50.3; feat rows now: General feats from level progression (1) -4; Alertness +4; Improved Initiative +4; Weapon Finesse +4"
+  },
+  {
+   "id": "aSZeoRCkWbaRJ0O2",
+   "name": "Morndulir Worker",
+   "level": 2,
+   "dpBefore": 126.3,
+   "dp": 125.3,
+   "effectiveLevelBefore": 1,
+   "effectiveLevel": 1,
+   "reason": "Valued by TRG Prime Codex 0.4.0 with the feat and ability categories set in 0.50.3; feat rows now: General feats from level progression (1) -4; Printed Class feats are free (2) -12; Bravery +6; Combat Reflexes +6; Toughness +4; Iron Walker +5; Specialist Crafter +4"
+  },
+  {
+   "id": "ad7f13bd276358c9",
+   "name": "Seraphim",
+   "level": 16,
+   "dpBefore": 634,
+   "dp": 629,
+   "effectiveLevelBefore": 28,
+   "effectiveLevel": 28,
+   "reason": "Valued by TRG Prime Codex 0.4.0 with the feat and ability categories set in 0.50.3; feat rows now: Feat: Blind Fight is printed as a general feat; the catalogu -2; General feats from level progression (2) -8; Printed Class feats are free (2) -12; Alertness +4; Blind Fight +6; Power Attack +6; Strike of Retribution +6"
+  },
+  {
+   "id": "afcc6b2fb483025c",
+   "name": "Laeleth",
+   "level": 14,
+   "dpBefore": 249,
+   "dp": 244,
+   "effectiveLevelBefore": 14,
+   "effectiveLevel": 14,
+   "reason": "Valued by TRG Prime Codex 0.4.0 with the feat and ability categories set in 0.50.3; feat rows now: Feat: Skill Focus (Perception) (general) +4; Feat: Toughness I (general) +4; General feats from level progression (7) -28; Great Fortitude +4; Improved Initiative +4; Iron Will +4; Physical Training +4; Throw Anything +4"
+  },
+  {
+   "id": "bh1zenaiVEBNZ7Fm",
+   "name": "Manticore",
+   "level": 8,
+   "dpBefore": 220.5,
+   "dp": 215.5,
+   "effectiveLevelBefore": 7,
+   "effectiveLevel": 7,
+   "reason": "Valued by TRG Prime Codex 0.4.0 with the feat and ability categories set in 0.50.3; feat rows now: Feat: Weapon Focus (Spikes) (general) +4; General feats from level progression (3) -12; Iron Will +4; Toughness +4"
+  },
+  {
+   "id": "c94ce024ff30a74f",
+   "name": "Werecat",
+   "level": 8,
+   "dpBefore": 184,
+   "dp": 179,
+   "effectiveLevelBefore": 7,
+   "effectiveLevel": 7,
+   "reason": "Valued by TRG Prime Codex 0.4.0 with the feat and ability categories set in 0.50.3; feat rows now: Class feat: Stealthy Strike (2d6) +0; Feat: Cat's Landing (general) +4; Feat: Exceptional Training (Meditation) (racial) +5; General feats from level progression (4) -16; Printed Class feats are free (2) -12; Evasion +6; Improved Initiative +4; Instinctive Defence +4; Mobility +6; Survey Wildlife +4"
+  },
+  {
+   "id": "e22b75e5818aea4b",
+   "name": "Balor",
+   "level": 20,
+   "dpBefore": 615.5,
+   "dp": 611.5,
+   "effectiveLevelBefore": 34,
+   "effectiveLevel": 34,
+   "reason": "Valued by TRG Prime Codex 0.4.0 with the feat and ability categories set in 0.50.3; feat rows now: Feat: Toughness II (general) +4; Feat: Weapon Focus (Flail, Sword) (general) +4; General feats from level progression (2) -8; Printed Class feats are free (4) -24; Cleave +6; Combat Reflexes +6; Combat Reflexes, Improved +6; Power Attack +6"
+  },
+  {
+   "id": "nRAitU836QiIKwW7",
+   "name": "Lustrian Brave",
+   "level": 2,
+   "dpBefore": 136.3,
+   "dp": 132.3,
+   "effectiveLevelBefore": 1,
+   "effectiveLevel": 1,
+   "reason": "Valued by TRG Prime Codex 0.4.0 with the feat and ability categories set in 0.50.3; feat rows now: General feats from level progression (1) -4; Printed Class feats are free (2) -12; Bravery +6; Combat Reflexes +6; Toughness +4; Sure Footed +5"
+  }
+ ]
+}

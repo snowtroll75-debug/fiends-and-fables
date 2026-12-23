@@ -15,9 +15,17 @@ const CORE_PACK = (name) => `trg-prime.${name}`;
 const ADD = 2;
 const OVERRIDE = 5;
 
+// The player races of the sourcebooks are Humanoid (Graham, 23 December 2026:
+// "Are the sourcebook player races Humanoid?" "Yes"). Added at 0.50.5: Dreams &
+// Shadows, Echoes of Steel, Eldritch Arts, Inner Tempest, Pillars of Faith.
 const HUMANOID_RACES = new Set([
   "human", "dwarf", "elf", "gnome", "halfling", "kornargon", "orc",
-  "ascendan", "goblin", "kobold"
+  "ascendan", "goblin", "kobold",
+  "corveth", "felinaris", "somnari",
+  "astoriath", "kyraxi", "mithgarim", "drazhkarin", "minoth",
+  "aetherial", "scaelyn", "nyrinn", "emberkin",
+  "tianzhi", "miraku", "scree", "ryukari",
+  "rhevani", "eshari", "kethrani", "myrathi"
 ]);
 
 function notify(level, message) {
@@ -28,9 +36,22 @@ function actorCreatureType(actor) {
   return actor.items?.find?.((i) => i.type === "creature-type")?.name ?? actor.system?.details?.creatureType ?? "";
 }
 
+/**
+ * The race an actor is, by name. The sheet's Race field first; where that is
+ * empty and the actor has no creature type item, its race item (0.50.5). A
+ * player character built with a race item has an empty Race field and no
+ * creature type, so until 0.50.5 no Humanoid template could be applied to one.
+ */
+function actorRaceName(actor) {
+  const typed = String(actor.system?.identity?.race ?? "").trim();
+  if (typed) return typed;
+  if (actor.items?.some?.((i) => i.type === "creature-type")) return "";
+  return String(actor.items?.find?.((i) => i.type === "race")?.name ?? "").trim();
+}
+
 function isHumanoid(actor) {
   if (String(actorCreatureType(actor)).trim().toLowerCase() === "humanoid") return true;
-  return HUMANOID_RACES.has(String(actor.system?.identity?.race ?? "").trim().toLowerCase());
+  return HUMANOID_RACES.has(actorRaceName(actor).toLowerCase());
 }
 
 function actorLevel(actor) {
@@ -444,7 +465,7 @@ export async function applyTemplate(actor, key, { force = false } = {}) {
   const state = {
     key, name: def.name, appliedAt: Date.now(), actorType: actor.type,
     generatedItemIds: [], generatedEffectIds: [], replacedCreatureTypes: [], skillRanks: null, changedNaturalAttacks: null,
-    baseCreatureType: actorCreatureType(actor), baseRace: actor.system?.identity?.race ?? "", baseClass: actor.system?.identity?.class ?? ""
+    baseCreatureType: actorCreatureType(actor), baseRace: actorRaceName(actor), baseClass: actor.system?.identity?.class ?? ""
   };
 
   // What the template is worth depends on what the creature already has, so
