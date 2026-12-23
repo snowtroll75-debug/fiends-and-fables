@@ -4,6 +4,10 @@ Foundry VTT module for TRG Prime: the Fiends & Fables 3.0 creature compendium (2
 
 ## Changelog
 
+### 0.50.6 — 23 December 2026
+
+The template API gains `check(actor, key)`: the reason a template would be refused on an actor, or null. It runs the check `apply` already makes and changes nothing. The TRG Prime Codex (0.21.1) uses it to say in its preview that a requirement is unmet; before, only applying said so. Graham, 23 December 2026: "Yes please". One line in `scripts/template-framework.mjs`; no pack, value or statistic changes.
+
 ### 0.50.5 — 23 December 2026
 
 A Humanoid template can be applied to a player character. Graham, 23 December 2026: "Yes do the fiends and fables fix". The templates marked Humanoid only were checked against a creature type item or the sheet's Race field. A player character built with a race item has neither (the core leaves the Race field empty), so every such template was refused on one unless a Gamesmaster overrode it. Now, where the Race field is empty and the actor has no creature type item, the race item's name is read against the list of Humanoid races. A creature with a creature type item is judged exactly as before. The twenty player races of Dreams & Shadows, Echoes of Steel, Eldritch Arts, Inner Tempest and Pillars of Faith join the list (Graham, the same day: the sourcebook player races are Humanoid). The template's record of the base race takes the same name. One function in `scripts/template-framework.mjs`; no pack, value or statistic changes. Report `reports/Fiends-and-Fables-Prime-0.50.5-Report.md`.

@@ -685,6 +685,8 @@ Hooks.once("init", () => {
   game.fiendsAndFablesPrime ??= {};
   game.fiendsAndFablesPrime.templates = {
     definitions: DEFS, apply: applyTemplate, remove: removeTemplate, listApplied: appliedTemplates, open: openTemplateManager,
+    // Why a template would be refused on an actor, or null (0.50.6). Reads only; `apply` makes the same check.
+    check: (actor, key) => (DEFS[key] ? validationError(actor, DEFS[key]) : `Unknown Fiends & Fables template: ${key}`),
     // What a template is worth on an actor, and the EL it would give, without applying it.
     effectiveLevel: (actor, key) => templateOutcome(key, snapshotOf(actor), actor?.system?.gm ?? {})
   };
