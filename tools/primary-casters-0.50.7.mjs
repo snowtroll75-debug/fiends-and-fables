@@ -50,4 +50,4 @@ async function main() {
   }
   console.log(changed.length ? `Primary Caster Level: ${changed.join(", ")}` : "No changes."); if (!changed.length) return; if (CHECK) process.exit(1); await writeRaw(dir, flatten(top));
 }
-if (process.argv[1]?.endsWith("primary-casters-0.50.7.mjs")) main().catch((e) => { console.error(e); process.exit(2); });
+if (path.basename(process.argv[1] ?? "") === "primary-casters-0.50.7.mjs") main().catch((e) => { console.error(e); process.exit(2); });
