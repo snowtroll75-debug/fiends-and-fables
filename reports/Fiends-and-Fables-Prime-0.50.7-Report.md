@@ -1,6 +1,6 @@
 # Fiends & Fables Prime 0.50.7
 
-28 December 2026. Not released.
+28 December 2026.
 
 Found by the TRG Prime Codex 0.28.0 when advancing a creature: seven casters had a Primary caster's class table, except on the row of their own level. The Hill Giant Shaman's gave Caster Level 7 at 7th, 4 at 8th and 9 at 9th. Asked which progression they should have, Graham answered "Primary" (28 December 2026).
 
@@ -20,4 +20,4 @@ Found by the TRG Prime Codex 0.28.0 when advancing a creature: seven casters had
 - The printed figures stay in the notes and in `published.variantMagic`.
 - No Development Points or Effective Level change: the Codex ledger gives the same totals before and after.
 
-`tools/primary-casters-0.50.7.mjs` (idempotent; `--check`) and `tools/verify-primary-casters-0.50.7.mjs`. The Spellcraft and Power Points above were read from the core (TRG Prime 3.721.106 in world "Test") on unsaved copies carrying the same change. The rebuilt compendium itself has not been loaded in Foundry.
+`tools/primary-casters-0.50.7.mjs` (idempotent; `--check`) and `tools/verify-primary-casters-0.50.7.mjs`. The Spellcraft and Power Points above were read from the core (TRG Prime 3.721.106 in world "Test") on unsaved copies carrying the same change. The rebuilt compendium itself was not loaded in Foundry before release.
