@@ -4,6 +4,10 @@ Foundry VTT module for TRG Prime: the Fiends & Fables 3.0 creature compendium (2
 
 ## Changelog
 
+### 0.50.7 — 28 December 2026
+
+Seven casters are Primary casters at every level. The Frost, Fire, Hill, Cloud, Stone and Storm Giant Shamans and the Banshee Dirge Singer had a Primary caster's class table except on the row of their own level, which held the lower printed Caster Level. Graham, 28 December 2026: "Primary". Their Caster Level, Base Spell Bonus and Power Points are now the table's. The printed Power Points had also been counted twice in play (Frost Giant Shaman: 66 for a printed 30), and no longer are. No Development Points or Effective Level change. Details are in `reports/Fiends-and-Fables-Prime-0.50.7-Report.md`.
+
 ### 0.50.6 — 23 December 2026
 
 The template API gains `check(actor, key)`: the reason a template would be refused on an actor, or null. It runs the check `apply` already makes and changes nothing. The TRG Prime Codex (0.21.1) uses it to say in its preview that a requirement is unmet; before, only applying said so. Graham, 23 December 2026: "Yes please". One line in `scripts/template-framework.mjs`; no pack, value or statistic changes.
