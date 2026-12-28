@@ -1,0 +1,17 @@
+{
+ "note": "Stored Development Points after Graham's ruling of 28 December 2026: a creature's built-in Initiative bonus, beyond Dexterity, Wisdom and feats, counts at 2 DP for each +5; a penalty earns no credit. Produced by the Codex 0.33.0 engine from the 0.50.7 pack.",
+ "creatures": [
+  {"id":"6f45988f1149d169","name":"Athach","level":12,"dpBefore":251.8,"dp":253.8,"effectiveLevelBefore":12,"effectiveLevel":12,"initiative":5},
+  {"id":"BuDDm9zFdECvOhww","name":"Clay Golem","level":10,"dpBefore":216.5,"dp":224.5,"effectiveLevelBefore":9,"effectiveLevel":9,"initiative":20},
+  {"id":"98f64cca3dba9c92","name":"Cockatrice","level":3,"dpBefore":133.5,"dp":135.5,"effectiveLevelBefore":2,"effectiveLevel":2,"initiative":5},
+  {"id":"0358fd163f6b7f3e","name":"Cold Dragon, Sovereign","level":16,"dpBefore":573.5,"dp":579.5,"effectiveLevelBefore":25,"effectiveLevel":27,"initiative":15},
+  {"id":"68ed3fc55e5cb314","name":"Cold Dragon, Talon","level":10,"dpBefore":459,"dp":463,"effectiveLevelBefore":14,"effectiveLevel":14,"initiative":10},
+  {"id":"a8d9b6d499baf7a1","name":"Earth Primal - Aerph","level":15,"dpBefore":365,"dp":367,"effectiveLevelBefore":18,"effectiveLevel":18,"initiative":5},
+  {"id":"e660d330e2a7a979","name":"Fancalia","level":10,"dpBefore":401,"dp":409,"effectiveLevelBefore":13,"effectiveLevel":13,"initiative":20},
+  {"id":"bef6b6977adff744","name":"Guardian Dragon, Talon","level":14,"dpBefore":566,"dp":570,"effectiveLevelBefore":22,"effectiveLevel":22,"initiative":10},
+  {"id":"CQOGUzXoRsRpsN4T","name":"Kobold Elite","level":4,"dpBefore":121.5,"dp":123.5,"effectiveLevelBefore":2,"effectiveLevel":2,"initiative":5},
+  {"id":"32936876f9d6f46a","name":"Mummy","level":7,"dpBefore":208.8,"dp":210.8,"effectiveLevelBefore":6,"effectiveLevel":6,"initiative":5},
+  {"id":"2cd9a956253ad2d0","name":"Oryceps","level":4,"dpBefore":168,"dp":180,"effectiveLevelBefore":3,"effectiveLevel":3,"initiative":30},
+  {"id":"df98b9245dbee178","name":"Shade Dragon, Talon","level":13,"dpBefore":481,"dp":485,"effectiveLevelBefore":19,"effectiveLevel":19,"initiative":10}
+ ]
+}

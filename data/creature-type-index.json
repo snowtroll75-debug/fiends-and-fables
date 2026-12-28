@@ -396,7 +396,7 @@
     "name": "Cold Dragon, Sovereign",
     "type": "Wyrm",
     "level": 16,
-    "el": 25
+    "el": 27
   },
   {
     "id": "68ed3fc55e5cb314",
@@ -872,7 +872,7 @@
     "name": "Glimmerwick",
     "type": "Fey",
     "level": 2,
-    "el": 1
+    "el": 2
   },
   {
     "id": "ruAPPwFhttVjFLvi",
@@ -1355,7 +1355,7 @@
     "name": "Oceanidh Hunter",
     "type": "Humanoid",
     "level": 6,
-    "el": 5
+    "el": 4
   },
   {
     "id": "af1cd383f632c57a",

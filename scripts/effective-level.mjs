@@ -184,7 +184,12 @@ export function dragonOutcome({ species, from, to }, gm = {}) {
   let fixed = null;
   let source = "";
   if (Number.isFinite(Number(from?.dpFixed)) && from?.dpFixed !== null && from?.dpFixed !== undefined) { fixed = Number(from.dpFixed); source = "recorded"; }
-  else if (before.dp > 0 && from?.builtInExample !== false && PUBLISHED_DRAGONS[`${species}:${from?.advancement}`]) { fixed = round1(before.dp - PUBLISHED_DRAGONS[`${species}:${from.advancement}`].driven); source = "published"; }
+  else if (before.dp > 0 && from?.builtInExample !== false && PUBLISHED_DRAGONS[`${species}:${from?.advancement}`]) {
+    const published = PUBLISHED_DRAGONS[`${species}:${from.advancement}`];
+    // A copy placed before 0.50.8 stores the total without its Initiative bonus.
+    const older = published.initiative && before.dp === round1(published.dp - published.initiative) ? published.initiative : 0;
+    fixed = round1(before.dp - published.driven + older); source = "published";
+  }
   else if (before.dp > 0 && from?.builtInExample === false && SPECIES_FIXED[species] !== undefined) { fixed = SPECIES_FIXED[species]; source = "species"; }
   if (fixed === null) return { ...base, recalculated: false, reason: "no-basis" };
   const dp = round1(fixed + table[step]);

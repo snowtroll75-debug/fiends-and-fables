@@ -4,6 +4,10 @@ Foundry VTT module for TRG Prime: the Fiends & Fables 3.0 creature compendium (2
 
 ## Changelog
 
+### 0.50.8 — 28 December 2026
+
+Stored figures recalculated with the updated Codex. All 294 creatures were valued again; 282 already held the Codex's figure. Graham, 28 December 2026, ruled that a creature's built-in Initiative bonus (beyond Dexterity, Wisdom and feats) counts at 2 DP for each +5, and that a penalty earns no credit. Twelve creatures have such a bonus and store 2 to 12 more Development Points. One Effective Level changes: **Cold Dragon, Sovereign, 25 to 27**. The compendium filter listed an old Effective Level for two creatures, left from 0.50.4, and now shows Glimmerwick at 2 (not 1) and Oceanidh Hunter at 4 (not 5). Advancing a dragon gives the same result as before. No statistic, ability, item or ID changes. Creatures already in a world keep their stored figures. Report `reports/Fiends-and-Fables-Prime-0.50.8-Report.md`; `tools/initiative-0.50.8.mjs`, `tools/verify-initiative-0.50.8.mjs`. Needs TRG Prime Codex 0.33.0 for its ledger to agree.
+
 ### 0.50.7 — 28 December 2026
 
 Seven casters are Primary casters at every level. The Frost, Fire, Hill, Cloud, Stone and Storm Giant Shamans and the Banshee Dirge Singer had a Primary caster's class table except on the row of their own level, which held the lower printed Caster Level. Graham, 28 December 2026: "Primary". Their Caster Level, Base Spell Bonus and Power Points are now the table's. The printed Power Points had also been counted twice in play (Frost Giant Shaman: 66 for a printed 30), and no longer are. No Development Points or Effective Level change. Details are in `reports/Fiends-and-Fables-Prime-0.50.7-Report.md`.

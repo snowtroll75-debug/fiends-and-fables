@@ -15,6 +15,10 @@
  * the audited DP of those same parts on it, so that what advancement does not
  * touch (total less driven) can be carried forward.
  *
+ * 0.50.8: four published dragons have an Initiative bonus on their Dragon
+ * Advancement ability, which advancement replaces. `initiative` is its DP; it
+ * is in both `dp` and `driven`, so it is not carried forward.
+ *
  * SPECIES_FIXED[species] is that untouched part on the species' youngest
  * published dragon.
  */
@@ -228,13 +232,15 @@ export const PUBLISHED_DRAGONS = {
  },
  "cold:12": {
   "name": "Cold Dragon, Sovereign",
-  "dp": 573.5,
-  "driven": 326.5
+  "dp": 579.5,
+  "driven": 332.5,
+  "initiative": 6
  },
  "cold:6": {
   "name": "Cold Dragon, Talon",
-  "dp": 459,
-  "driven": 212
+  "dp": 463,
+  "driven": 216,
+  "initiative": 4
  },
  "fire:0": {
   "name": "Fire Dragon, Scaleborn",
@@ -278,8 +284,9 @@ export const PUBLISHED_DRAGONS = {
  },
  "guardian:6": {
   "name": "Guardian Dragon, Talon",
-  "dp": 566,
-  "driven": 311
+  "dp": 570,
+  "driven": 315,
+  "initiative": 4
  },
  "light:0": {
   "name": "Light Dragon, Scaleborn",
@@ -323,8 +330,9 @@ export const PUBLISHED_DRAGONS = {
  },
  "shade:6": {
   "name": "Shade Dragon, Talon",
-  "dp": 481,
-  "driven": 236
+  "dp": 485,
+  "driven": 240,
+  "initiative": 4
  }
 };
 export const SPECIES_FIXED = {"cave":250,"cold":247,"fire":247,"forest":248,"guardian":252.5,"light":254,"sea":246,"shade":245};

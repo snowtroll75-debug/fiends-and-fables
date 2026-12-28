@@ -16,7 +16,10 @@ const table = JSON.parse(fs.readFileSync(path.join(ROOT, "tools", "data", "categ
 const fail = (m) => { console.error(`FAIL ${m}`); process.exit(1); };
 if (actors.length !== 294) fail(`${actors.length} creatures, expected 294`);
 if (table.creatures.length !== 23) fail(`${table.creatures.length} rows, expected 23`);
-for (const row of table.creatures) {
+// 0.50.8 raised twelve creatures for a built-in Initiative bonus (tools/verify-initiative-0.50.8.mjs).
+const LATER = new Map(JSON.parse(fs.readFileSync(path.join(ROOT, "tools", "data", "initiative-0.50.8.json"), "utf8")).creatures.map((r) => [r.id, r]));
+for (const old of table.creatures) {
+  const row = LATER.has(old.id) ? { ...old, dp: LATER.get(old.id).dp, effectiveLevel: LATER.get(old.id).effectiveLevel } : old;
   const actor = actors.find((a) => a._id === row.id);
   if (!actor || actor.name !== row.name) fail(`${row.name}: not found`);
   const gm = actor.system.gm; const level = Number(actor.system.identity.level);

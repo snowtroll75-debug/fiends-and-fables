@@ -95,9 +95,19 @@ t("dragon data: 8 species of 21 steps, 24 published dragons, each stored in the 
   assert.equal(Object.keys(PUBLISHED_DRAGONS).length, 24);
   const table = Object.values(JSON.parse(fs.readFileSync(new URL("../tools/data/codex-el-0.47.2.json", import.meta.url), "utf8")));
   for (const [key, p] of Object.entries(PUBLISHED_DRAGONS)) {
-    const row = table.find((r) => r.name === p.name); assert.ok(row, p.name); assert.equal(row.dp, p.dp, p.name);
+    const row = table.find((r) => r.name === p.name); assert.ok(row, p.name); assert.equal(row.dp, round(p.dp - (p.initiative ?? 0)), p.name);
     const [species, step] = key.split(":"); assert.equal(row.level, DRAGON_BASE_LEVEL[species] + Number(step), p.name);
   }
+});
+t("0.50.8: a published dragon's Initiative bonus is not carried forward, and a copy placed before it gives the same result", () => {
+  const four = Object.entries(PUBLISHED_DRAGONS).filter(([, p]) => p.initiative);
+  assert.deepEqual(four.map(([key, p]) => [key, p.initiative]).sort(), [["cold:12", 6], ["cold:6", 4], ["guardian:6", 4], ["shade:6", 4]]);
+  for (const [key, p] of four) {
+    const [species, step] = key.split(":"); const move = { species, from: pub(species, Number(step)), to: 20 };
+    const now = dragonOutcome(move, { dp: p.dp, challenge: 1 }); const older = dragonOutcome(move, { dp: round(p.dp - p.initiative), challenge: 1 });
+    assert.equal(now.fixed, round(p.dp - p.driven), key); assert.deepEqual(older.after, now.after, key);
+  }
+  assert.equal(dragonOutcome({ species: "cold", from: pub("cold", 12), to: 12 }, { dp: 579.5, challenge: 27 }).fixed, 247);
 });
 t("a published Scaleborn advanced to Sovereign: its untouched part plus the table's figure", () => {
   const o = dragonOutcome({ species: "cave", from: pub("cave", 0), to: 12 }, { dp: 322.5, challenge: 4 });
