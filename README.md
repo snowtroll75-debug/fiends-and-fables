@@ -4,6 +4,10 @@ Foundry VTT module for TRG Prime: the Fiends & Fables 3.0 creature compendium (2
 
 ## Changelog
 
+### 0.50.9 — 29 December 2026
+
+The Golem race and the Clay, Flesh, Iron and Stone Golem heritages show a picture again. They, and the copies the five golem creatures carry, named a Foundry icon that does not exist. Each heritage now shows its own golem's portrait, and the race shows the Stone Golem's. Graham, 29 December 2026: "Yes please". Fourteen pictures; no value or statistic changes. A golem already in a world keeps the old one until it is imported again.
+
 ### 0.50.8 — 28 December 2026
 
 Stored figures recalculated with the updated Codex. All 294 creatures were valued again; 282 already held the Codex's figure. Graham, 28 December 2026, ruled that a creature's built-in Initiative bonus (beyond Dexterity, Wisdom and feats) counts at 2 DP for each +5, and that a penalty earns no credit. Twelve creatures have such a bonus and store 2 to 12 more Development Points. One Effective Level changes: **Cold Dragon, Sovereign, 25 to 27**. The compendium filter listed an old Effective Level for two creatures, left from 0.50.4, and now shows Glimmerwick at 2 (not 1) and Oceanidh Hunter at 4 (not 5). Advancing a dragon gives the same result as before. No statistic, ability, item or ID changes. Creatures already in a world keep their stored figures. Report `reports/Fiends-and-Fables-Prime-0.50.8-Report.md`; `tools/initiative-0.50.8.mjs`, `tools/verify-initiative-0.50.8.mjs`. Needs TRG Prime Codex 0.33.0 for its ledger to agree.
