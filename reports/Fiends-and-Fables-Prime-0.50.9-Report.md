@@ -2,6 +2,6 @@
 
 29 December 2026.
 
-The Golem race and the Clay, Flesh, Iron and Stone Golem heritages show a picture again. They, and the copies the five golem creatures carry, named a Foundry icon that does not exist. Each heritage now shows its own golem's portrait, and the race shows the Stone Golem's. Graham, 29 December 2026: "Yes please". Fourteen pictures; no value or statistic changes. A golem already in a world keeps the old one until it is imported again.
+Pictures that did not load. Documents named five files that neither Foundry nor TRG Prime has. The Golem race and the Clay, Flesh, Iron and Stone Golem heritages, with the copies the golem creatures carry (14), show the golems' own portraits. 285 attacks on 166 creatures show TRG Prime's picture for the attack or weapon: bite, claw, slam, tail, gore, wing, hoof and so on. Four breastplates show plate armour, and Orb of Acid (two) and Ball Lightning their school. Graham, 29 December 2026: "Yes to both". No value or statistic changes. A creature already in a world keeps the old pictures until it is imported again.
 
-`tools/golem-pictures-0.50.9.mjs` (idempotent; `--check`) and `tools/verify-golem-pictures-0.50.9.mjs`.
+`tools/pictures-0.50.9.mjs` (idempotent; `--check`), `tools/data/pictures-0.50.9.mjs` (every decision, by name) and `tools/verify-pictures-0.50.9.mjs`.
